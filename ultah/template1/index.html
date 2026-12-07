@@ -7,12 +7,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Serif+Display:ital@0;1&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#cfe0f7;font-family:Nunito,sans-serif;color:#1b3263}
-#stage{position:relative;width:100%;max-width:480px;height:100%;margin:0 auto;overflow:hidden;background:#f7f5f0;box-shadow:0 0 40px #1b326326}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#c8dbf5;font-family:Nunito,sans-serif;color:#1b3263}
+#stage{position:relative;width:100%;max-width:480px;height:100%;margin:0 auto;overflow:hidden;background:#f7f5f0;box-shadow:0 0 45px #152d6333}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;
  background:
-  repeating-linear-gradient(0deg,#6e98d624 0 1px,transparent 1px 24px),
-  repeating-linear-gradient(90deg,#6e98d624 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(0deg,#6e98d622 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(90deg,#6e98d622 0 1px,transparent 1px 24px),
   radial-gradient(circle at 18% 15%,#b8d6ff99 0 28%,transparent 48%),
   radial-gradient(circle at 82% 85%,#ffe8b899 0 28%,transparent 48%),
   #f9f7f2}
@@ -50,64 +50,111 @@ button:disabled{opacity:.65;cursor:wait}
 #keranjang{position:absolute;bottom:10%;left:50%;font-size:68px;transform:translateX(-50%)}
 #skor{position:absolute;top:max(16px,3vh);width:100%;font-weight:900;font-size:21px}
 
-/* ===== KOLASE: FOTO PUSAT UTAMA + BACKGROUND bg1-bg5 ===== */
+/* ===== KOLASE PREMIUM INTERAKTIF (VIBES ULTAH + FOTO UTAMA) ===== */
 #video{padding:0;background:#d3e3f8;cursor:pointer}
-.adegan{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .55s,transform .8s;pointer-events:none}
-.adegan.on{opacity:1;transform:none}
+.adegan{position:absolute;inset:0;opacity:0;transform:scale(1.02);transition:opacity .5s,transform .75s;pointer-events:none}
+.adegan.on{opacity:1;transform:none;pointer-events:auto}
 .papan{position:relative;width:100%;height:100%;overflow:hidden;background:#dce8fa center/cover no-repeat}
 
-/* Layer background bg1-bg5 + overlay lembut agar foto & teks tetap tajam */
+/* Background bg1-bg5 + Vignette lembut */
 .bg-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.bg-tint{position:absolute;inset:0;background:linear-gradient(180deg,#ffffff55 0%,#ffffff22 50%,#152d6344 100%);z-index:1}
+.bg-tint{position:absolute;inset:0;background:linear-gradient(180deg,#1b326333 0%,#ffffff1a 45%,#152d6355 100%);z-index:1;pointer-events:none}
 
-/* Bingkai Polaroid Utama (Besar di Tengah) */
+/* Bendera Pesta (Bunting) Vibes Ultah */
+.bunting{position:absolute;top:12px;left:0;right:0;height:24px;display:flex;justify-content:space-around;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 3px #152d6333)}
+.bunting i{display:block;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--bc)}
+
+/* Header Judul + Badge */
+.header-atas{position:absolute;top:36px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:8;pointer-events:none}
+.judul-pill{background:#fffffff5;backdrop-filter:blur(6px);border:1.5px solid #8eb9f5;border-radius:99px;
+ padding:5px 15px;font:400 clamp(20px,5.4vw,24px)/1.1 'DM Serif Display',serif;color:#1b3263;box-shadow:0 4px 12px #1b326324}
+.tag-hbd{background:linear-gradient(135deg,#ffd86b,#f5b027);color:#1b3263;border-radius:99px;padding:6px 13px;font:900 11px Nunito;box-shadow:0 4px 10px #1b326329}
+
+/* 1. TEMPLATE MUSIC PLAYER FRAME (Foto Utama Besar di Dalam Card Musik) */
+.music-box{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:84%;
+ background:linear-gradient(180deg,#fffffffa,#e6effdfa);backdrop-filter:blur(10px);
+ border:2px solid #ffffff;border-radius:22px;padding:12px 12px 14px;
+ box-shadow:0 18px 36px #152d633d;z-index:4;text-align:center}
+.music-photo{position:relative;width:100%;height:315px;border-radius:14px;overflow:hidden;background:#dce6f7;margin-bottom:9px}
+.music-photo.land{height:230px}
+.music-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:zoom 11s linear infinite alternate}
+.vinyl{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;
+ background:radial-gradient(circle,#ffd86b 0 7px,#1b3263 8px 10px,#2c3e66 11px 22px);
+ border:2px solid #fff;box-shadow:0 4px 10px #0005;animation:putarPiring 4s linear infinite;z-index:3}
+.music-meta{display:flex;justify-content:space-between;align-items:center;padding:0 4px;margin-bottom:6px}
+.music-meta b{font:900 14px Nunito;color:#1b3263;display:block;text-align:left}
+.music-meta span{font:700 11px Nunito;color:#4878cf;display:block;text-align:left}
+.music-bar{height:4px;background:#cbdcf7;border-radius:9px;overflow:hidden;margin-bottom:8px}
+.music-bar i{display:block;width:62%;height:100%;background:linear-gradient(90deg,#4878cf,#f5b027)}
+.music-btns{display:flex;justify-content:center;align-items:center;gap:20px;font-size:16px;color:#274d9c}
+.btn-play-live{width:38px;height:38px;border-radius:50%;background:#1b3263;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px #1b326344;cursor:pointer}
+
+/* 2. TEMPLATE KAMERA DIGITAL BIRU (Layar Kamera Jadi Bingkai Foto Utama) */
+.cam-wrap{position:absolute;left:50%;top:15%;transform:translateX(-50%) rotate(-1.5deg);width:90%;height:50%;
+ border-radius:26px;background:linear-gradient(155deg,#9dc3f7,#4979cf 48%,#24468c);
+ border:3px solid #ffffff;box-shadow:0 20px 38px #152d6344,inset 0 2px 4px #fffb;z-index:4;padding:13px}
+.cam-lcd{position:absolute;left:13px;top:13px;bottom:13px;width:69%;background:#15223d;border-radius:14px;
+ border:3px solid #e6f0ff;overflow:hidden;box-shadow:inset 0 0 12px #0008}
+.cam-lcd img{width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:zoom 11s linear infinite alternate}
+.cam-rec{position:absolute;top:8px;left:10px;background:#00000077;color:#fff;font:900 9px Nunito;padding:2px 7px;border-radius:99px;z-index:3}
+.cam-rec b{color:#ff5b5b}
+.cam-side{position:absolute;right:12px;top:14px;bottom:14px;width:23%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0}
+.cam-flash{width:44px;height:14px;border-radius:6px;background:linear-gradient(90deg,#fff,#cfe0f7);border:1.5px solid #24468c}
+.cam-wheel{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#ffffff 0 14px,#7ba6eb 15px 20px,#e6f0ff 21px);box-shadow:0 4px 10px #0004;display:flex;align-items:center;justify-content:center;font:900 8px Nunito;color:#1b3263}
+.cam-badge{font:900 9px Nunito;color:#fff;letter-spacing:1px}
+
+/* 3. TEMPLATE KALENDER SPESIAL + FOTO UTAMA BESAR */
 .hero-frame{position:absolute;left:50%;top:14%;transform:translateX(-50%) rotate(var(--rot,-1.5deg));
- width:82%;height:56%;padding:11px 11px 32px;background:#ffffff;border-radius:8px;
- box-shadow:0 18px 38px #152d6344,0 3px 8px #0000001a;z-index:3;
- animation:ayun 4s ease-in-out infinite alternate}
-.hero-frame.landscape{width:90%;height:42%;top:20%}
+ width:82%;height:54%;padding:11px 11px 30px;background:#ffffff;border-radius:10px;
+ box-shadow:0 18px 36px #152d6340;z-index:4;animation:ayun 4s ease-in-out infinite alternate}
+.hero-frame.land{width:88%;height:42%;top:19%}
 .hero-frame.gingham{
  background:repeating-linear-gradient(0deg,#8bb4f044 0 8px,transparent 8px 16px),
             repeating-linear-gradient(90deg,#8bb4f044 0 8px,transparent 8px 16px),#ffffff}
+.isi{position:relative;width:100%;height:100%;overflow:hidden;border-radius:5px;background:#dce6f7}
+.isi img{width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:zoom 11s linear infinite alternate}
+.tape{position:absolute;width:74px;height:20px;background:#ffd875e6;top:-10px;left:50%;margin-left:-37px;transform:rotate(-2deg);box-shadow:0 2px 4px #0002;z-index:6}
+.tape.biru{background:#8eb9f5e6;transform:rotate(3deg)}
 
-/* Foto Pendamping Kecil di Sudut (untuk layout multi-foto) */
-.sub-frame{position:absolute;padding:7px 7px 20px;background:#ffffff;border-radius:6px;
- box-shadow:0 10px 22px #152d6338;z-index:4;animation:ayun 3.5s ease-in-out infinite alternate}
+.cal-card{position:absolute;right:4%;top:12%;z-index:6;width:142px;background:#fffffff7;border:2px solid #8eb9f5;
+ border-radius:14px;padding:8px;box-shadow:0 10px 22px #152d6333;transform:rotate(5deg);text-align:center}
+.cal-head{background:#274d9c;color:#fff;font:900 10px Nunito;border-radius:7px;padding:3px 0;margin-bottom:5px;letter-spacing:.5px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);font:800 9px/1.65 Nunito;color:#1b3263}
+.cal-grid .hl{background:#ffd86b;color:#1b3263;border-radius:50%;font-weight:900;box-shadow:0 0 0 1.5px #f5b027}
 
-.isi{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;background:#e6eefc center/cover no-repeat}
-.isi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:zoom 11s linear infinite alternate}
-.isi .ph{position:absolute;inset:0;color:#4878cf;display:flex;align-items:center;justify-content:center;font:900 13px Nunito}
+/* 4. STICKY NOTE & FOTO PENDAMPING */
+.reminder{position:absolute;right:4%;top:13%;z-index:6;width:43%;background:#eef5fff7;border:1.5px solid #8eb9f5;
+ border-radius:13px;padding:8px 10px;box-shadow:0 8px 18px #152d6329;transform:rotate(3deg);text-align:center}
+.reminder b{display:inline-block;background:#4878cf;color:#fff;font:800 10px Nunito;padding:2px 8px;border-radius:6px;margin-bottom:3px}
+.reminder p{font:700 11px/1.25 Nunito;color:#1b3263}
 
-/* Washi Tape di Atas Bingkai */
-.tape{position:absolute;width:76px;height:21px;background:#ffd875dd;top:-10px;left:50%;margin-left:-38px;transform:rotate(-2deg);box-shadow:0 2px 4px #0002;z-index:6}
-.tape.biru{background:#8eb9f5dd;transform:rotate(3deg)}
+.sub-frame{position:absolute;padding:6px 6px 18px;background:#ffffff;border-radius:6px;
+ box-shadow:0 10px 22px #152d6338;z-index:5;width:32%;height:21%}
 
-/* Header Editorial di Atas */
-.header-atas{position:absolute;top:18px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:7;pointer-events:none}
-.judul-pill{background:#fffffff0;backdrop-filter:blur(6px);border:1.5px solid #8eb9f5;border-radius:99px;
- padding:5px 15px;font:400 clamp(20px,5.5vw,25px)/1.1 'DM Serif Display',serif;color:#1b3263;box-shadow:0 4px 12px #1b326322}
-.tag-hbd{background:#274d9ce6;color:#fff;border-radius:99px;padding:6px 13px;font:800 11px Nunito;box-shadow:0 4px 10px #1b326329}
-
-/* Aset PNG Kamu: bunga1-3, kue1-2, balon1-2 (ditempatkan di pinggir agar tidak menutupi foto) */
-.aset-png{position:absolute;z-index:6;animation:ayun 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #1b32633b);pointer-events:none}
+/* Aset PNG: bunga1-3, kue1-2, balon1-2 (di pinggir, tidak menutupi foto) */
+.aset-png{position:absolute;z-index:7;animation:ayun 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #1b32633b);pointer-events:none}
 .aset-png img{width:100%;height:auto;display:block}
 
 /* Kotak Ucapan & Motivasi Bawah */
 .pesan{position:absolute;left:14px;right:14px;bottom:24px;background:#fffffff7;backdrop-filter:blur(8px);
- border:2px solid #8eb9f5;border-radius:18px;padding:11px 15px;
+ border:2px solid #ffd05b;border-radius:18px;padding:11px 15px;
  font:700 clamp(19px,5.2vw,23px)/1.18 Caveat,cursive;z-index:8;text-align:center;color:#1b3263;
  box-shadow:0 10px 24px #1b32632b}
 
-.tap-hint{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:800 11px Nunito;color:#ffffffdd;text-shadow:0 1px 3px #0008;z-index:15;pointer-events:none}
+.tap-hint{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:800 11px Nunito;color:#ffffffeb;text-shadow:0 1px 3px #0009;z-index:15;pointer-events:none}
 
 /* IG Story Bars */
 #storyBars{position:absolute;top:6px;left:8px;right:8px;display:flex;gap:4px;z-index:25;pointer-events:none}
-.s-bar{flex:1;height:3.5px;background:#ffffff66;border-radius:9px;overflow:hidden;box-shadow:0 1px 2px #0003}
+.s-bar{flex:1;height:3.5px;background:#ffffff66;border-radius:9px;overflow:hidden}
 .s-bar i{display:block;height:100%;width:0;background:#ffffff;transition:width .15s linear}
 .s-bar.done i{width:100%}
 
+/* Efek Love melayang saat foto di-tap (fitur interaktif web) */
+.pop-love{position:absolute;font-size:34px;pointer-events:none;z-index:40;animation:naikLove .9s ease-out forwards}
+@keyframes naikLove{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-150%) scale(1.3);opacity:0}}
+@keyframes putarPiring{to{transform:rotate(360deg)}}
 @keyframes ayun{from{translate:0 -3px;rotate:calc(var(--rot,0deg) - 1deg)}to{translate:0 4px;rotate:calc(var(--rot,0deg) + 1deg)}}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 
 #akhir{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
  background:radial-gradient(circle at 50% 30%,#eef4fffa,#dce7fafc);color:#1b3263;text-align:center;padding:24px}
@@ -150,7 +197,7 @@ button:disabled{opacity:.65;cursor:wait}
 <section class="screen" id="video">
  <div id="storyBars"></div>
  <div id="adegan"></div>
- <div class="tap-hint">Tap layar kanan untuk lanjut ➔ (kiri untuk kembali)</div>
+ <div class="tap-hint">Tap layar kanan lanjut ➔ • Tap kiri kembali • Tekan ikon ⏸ untuk pause musik</div>
  <div id="akhir">
   <div style="font-size:52px">🎂💐🎁🩵</div>
   <h1>Happy Birthday,<br><span class="nama"></span>!</h1>
@@ -169,6 +216,7 @@ button:disabled{opacity:.65;cursor:wait}
 <script>
 /* ===== GANTI DI SINI ===== */
 const NAMA = "Sartika";
+const TANGGAL_ULTAH = 5; // Tanggal yang dilingkari di kalender
 const DETIK_PER_SLIDE = 5;
 const DAFTAR_FOTO = ['1.png','2.png','3.png','4.png','5.png','6.png','7.png','8.png'];
 const DAFTAR_BG = ['bg1.jpg','bg2.jpg','bg3.jpg','bg4.jpg','bg5.jpg'];
@@ -186,13 +234,13 @@ const PESAN = [
 
 const JUDUL = [
  "Happy Birthday",
- "Sweet Wishes",
- "Keep Shining",
- "Blessed Year",
- "Stay Awesome",
+ "Captured Moments",
+ "Special Date",
  "Make a Wish",
- "You Got This",
- "Cheers to You"
+ "Sweet Soundtrack",
+ "Best Memories",
+ "Your Day",
+ "Cheers to 20"
 ];
 /* ========================= */
 
@@ -204,7 +252,6 @@ addEventListener('resize',ukuran);ukuran();
 
 function layar(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id))}
 
-/* Loader gambar otomatis cek .jpg / .png / .jpeg */
 function muatImg(src,onOk,onFail){
  const base=src.replace(/\.[^/.]+$/,'');
  const list=[src,base+'.jpg',base+'.png',base+'.jpeg'];
@@ -215,29 +262,29 @@ function muatImg(src,onOk,onFail){
  i.src=list[0];
 }
 
-/* Konfeti */
+/* Konfeti Secukupnya (tidak berlebihan) */
 let K=[];
-function konfeti(n=100,x=W/2,y=H/2,ledak=true){
+function konfeti(n=45,x=W/2,y=H/2,ledak=true){
  for(let i=0;i<n;i++)K.push({
   x:ledak?x:Math.random()*W,y:ledak?y:-10,
-  vx:ledak?(Math.random()-.5)*11:(Math.random()-.5)*1.5,
-  vy:ledak?-Math.random()*13-2:Math.random()*2.2+1.1,
-  r:Math.random()*6,w:6+Math.random()*7,
-  c:['#4878cf','#ffd86b','#ff7eb6','#ffffff','#7ee0c3','#9ec2f0'][i%6]
+  vx:ledak?(Math.random()-.5)*9:(Math.random()-.5)*1.2,
+  vy:ledak?-Math.random()*11-2:Math.random()*2+1,
+  r:Math.random()*6,w:5+Math.random()*5,
+  c:['#4878cf','#ffd86b','#ff7eb6','#ffffff'][i%4]
  });
 }
 (function loop(){
  ctx.clearRect(0,0,W,H);K=K.filter(p=>p.y<H+20);
- for(const p of K){p.vy=Math.min(p.vy+.2,3.1);p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=.11;
-  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-3,p.w,6*Math.abs(Math.cos(p.r))+1);ctx.restore()}
+ for(const p of K){p.vy=Math.min(p.vy+.22,3);p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=.1;
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-2.5,p.w,5*Math.abs(Math.cos(p.r))+1);ctx.restore()}
  requestAnimationFrame(loop);
 })();
 
 /* Pembuka */
 muatImg('kucing.png',i=>$('kucing').appendChild(i),()=>{$('kucing').innerHTML='<div class="ph">🐱</div>'});
 let sudah=false;
-$('kado').onclick=()=>{if(sudah)return;sudah=true;$('kado').classList.add('buka');$('hint').textContent='';konfeti(180,W/2,H*.55);
- setTimeout(()=>{$('kucing').classList.add('muncul');$('judulKado').innerHTML='🥳 Selamat Ulang Tahun, '+NAMA+'!';konfeti(110,W/2,H*.4)},500);
+$('kado').onclick=()=>{if(sudah)return;sudah=true;$('kado').classList.add('buka');$('hint').textContent='';konfeti(120,W/2,H*.55);
+ setTimeout(()=>{$('kucing').classList.add('muncul');$('judulKado').innerHTML='🥳 Selamat Ulang Tahun, '+NAMA+'!';konfeti(70,W/2,H*.4)},500);
  setTimeout(()=>$('lanjut').style.display='block',1700)};
 
 /* Tutorial & Games */
@@ -249,7 +296,7 @@ let lv=0;
 function tutorial(){const t=TUT[lv];$('level').textContent='Level '+(lv+1)+' dari 3';$('tJudul').textContent=t[0];$('tIkon').textContent=t[1];$('tIsi').textContent=t[2];layar('tutorial')}
 $('lanjut').onclick=tutorial;
 $('mulai').onclick=()=>{layar('game'+(lv+1));TUT[lv][3]()};
-function menang(){suaraMenang();konfeti(140);lv++;setTimeout(()=>lv<3?tutorial():mulaiVideo(),1400)}
+function menang(){suaraMenang();konfeti(90);lv++;setTimeout(()=>lv<3?tutorial():mulaiVideo(),1400)}
 
 function game1(){let n=0,selesai=false;const no=$('no'),ya=$('ya'),ar=$('arena');
  const kata=['Eits, gak kena 😜','Kok masih dicoba?','Dompetmu gak bisa kabur','Udah, traktir aja 🥹','Pelit amat bestie 😂','Jarinya capek gak?'];
@@ -276,7 +323,7 @@ function game3(){const a=$('tangkap'),k=$('keranjang');let x=W/2,skor=0,t=0,last
    if(i.y>H+30){i.e.remove();return false}return true});
   if(skor>=10){items.forEach(i=>i.e.remove());menang()}else requestAnimationFrame(f)})(last)}
 
-/* ===== KOLASE: FOTO JADI PUSAT UTAMA + BACKGROUND bg1-bg5 ===== */
+/* ===== KOLASE INTERAKTIF (MUSIC FRAME + KAMERA + KALENDER + SCRAPBOOK) ===== */
 const wadah=$('adegan'),storyBars=$('storyBars');
 const tambah=(el,h)=>el.insertAdjacentHTML('beforeend',h);
 
@@ -286,34 +333,18 @@ function aset(el,nama,cssPos,w,fallbackEmoji){
  el.appendChild(d);
 }
 
-/* Bingkai Utama Besar di Tengah (otomatis adaptif portrait/landscape) */
-function fotoUtama(el,srcFoto,bgSrc,opt={}){
- const f=document.createElement('div');
- f.className='hero-frame'+(opt.gingham?' gingham':'');
- f.style.setProperty('--rot',(opt.rot||-1.5)+'deg');
- if(opt.styleExtra)f.style.cssText+=opt.styleExtra;
+const buntingHTML=()=>{
+ const warna=['#ffd86b','#ff7eb6','#7ee0c3','#6b96db','#ffffff'];
+ return '<div class="bunting">'+Array.from({length:11},(_,i)=>`<i style="--bc:${warna[i%5]}"></i>`).join('')+'</div>';
+};
 
- tambah(f,`<div class="tape ${opt.tape||''}"></div>`);
- const isi=document.createElement('div');isi.className='isi';
- isi.style.backgroundImage=`url(${bgSrc})`;
- f.appendChild(isi);
-
- muatImg(srcFoto,i=>{
-  if(i.naturalWidth>i.naturalHeight)f.classList.add('landscape');
-  isi.appendChild(i);
- },()=>{isi.innerHTML=`<div class="ph">${srcFoto}</div>`});
-
- el.appendChild(f);
-}
-
-/* Foto Pendamping Kecil di Sudut (tidak menutupi foto utama) */
-function fotoPendamping(el,srcFoto,cssPos,rot){
- const f=document.createElement('div');
- f.className='sub-frame';
- f.style.cssText=`${cssPos};width:33%;height:22%;--rot:${rot}deg;transform:rotate(${rot}deg)`;
- const isi=document.createElement('div');isi.className='isi';f.appendChild(isi);
- muatImg(srcFoto,i=>isi.appendChild(i));
- el.appendChild(f);
+function kalenderHTML(){
+ const t=new Date(),bulan=t.toLocaleString('id-ID',{month:'long'}).toUpperCase();
+ const awal=new Date(t.getFullYear(),t.getMonth(),1).getDay();
+ const jml=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();
+ let grid='<span></span>'.repeat(awal);
+ for(let d=1;d<=jml;d++)grid+=`<span class="${d===TANGGAL_ULTAH?'hl':''}">${d}</span>`;
+ return `<div class="cal-card"><div class="cal-head">${bulan}</div><div class="cal-grid">${grid}</div></div>`;
 }
 
 PESAN.forEach((m,n)=>{
@@ -321,43 +352,69 @@ PESAN.forEach((m,n)=>{
  const s=document.createElement('div');s.className='adegan';
  const p=document.createElement('div');p.className='papan';s.appendChild(p);
 
- // 1. Pasang Background bg1.jpg - bg5.jpg
+ // Background bg1-bg5
  const bgFile=DAFTAR_BG[n%DAFTAR_BG.length];
  const bgImg=document.createElement('img');bgImg.className='bg-foto';bgImg.alt='';
  muatImg(bgFile,i=>{bgImg.src=i.src});
  p.appendChild(bgImg);
- tambah(p,'<div class="bg-tint"></div>');
+ tambah(p,'<div class="bg-tint"></div>'+buntingHTML());
+ tambah(p,`<div class="header-atas"><div class="judul-pill">${JUDUL[n%JUDUL.length]}</div><div class="tag-hbd">🎂 ${NAMA}</div></div>`);
 
- // 2. Header Judul & Badge
- tambah(p,`<div class="header-atas"><div class="judul-pill">${JUDUL[n%JUDUL.length]}</div><div class="tag-hbd">hbd ${NAMA.toLowerCase()} 🎂</div></div>`);
-
- // 3. Foto Utama Besar di Tengah (tiap slide fokus ke 1 foto utama yang jelas & dominan)
  const fotoMain=DAFTAR_FOTO[n%DAFTAR_FOTO.length];
- const fotoExtra=DAFTAR_FOTO[(n+1)%DAFTAR_FOTO.length];
+ const fotoSub=DAFTAR_FOTO[(n+1)%DAFTAR_FOTO.length];
+ const tipe=n%4;
 
- if(n%3===0){
-  // Variasi A: 1 Foto Utama Besar di Tengah + Kue, Bunga & Balon di Sudut Bawah
-  fotoUtama(p,fotoMain,bgFile,{rot:-1.5,gingham:true,tape:'biru'});
-  aset(p,'kue1','left:2%;bottom:17%',105,'🎂');
-  aset(p,'bunga1','right:2%;bottom:17%',105,'💐');
-  aset(p,'balon1','right:3%;top:10%',80,'🎈');
- }else if(n%3===1){
-  // Variasi B: 1 Foto Utama Besar + 1 Foto Kecil di Pojok Kanan Atas + Kue2, Bunga2, Balon2
-  fotoUtama(p,fotoMain,bgFile,{rot:1.5,tape:'',styleExtra:'left:46%;top:16%;width:78%;height:53%'});
-  fotoPendamping(p,fotoExtra,'right:4%;top:12%',6);
-  aset(p,'bunga2','left:2%;bottom:17%',105,'🌺');
-  aset(p,'kue2','right:3%;bottom:17%',100,'🎂');
-  aset(p,'balon2','left:3%;top:11%',80,'🎈');
+ if(tipe===0){
+  // LAYOUT 1: KOTAK BINGKAI MUSIK (Foto Utama Besar di Dalam Card Musik + Vinyl Muter)
+  const box=document.createElement('div');box.className='music-box';
+  box.innerHTML=`
+   <div class="music-photo" id="mp_${n}"><div class="vinyl"></div></div>
+   <div class="music-meta"><div><b>Birthday Song — ${NAMA}</b><span>Special Edition • Track 0${n+1}</span></div><span>🩵</span></div>
+   <div class="music-bar"><i></i></div>
+   <div class="music-btns"><span>⏮</span><span class="btn-play-live" data-play="1">⏸</span><span>⏭</span></div>`;
+  p.appendChild(box);
+  muatImg(fotoMain,i=>{if(i.naturalWidth>i.naturalHeight)$('mp_'+n).classList.add('land');$('mp_'+n).appendChild(i)});
+  aset(p,'kue1','left:2%;bottom:17%',98,'🎂');
+  aset(p,'bunga1','right:2%;bottom:17%',98,'💐');
+  aset(p,'balon1','right:2%;top:11%',74,'🎈');
+ }else if(tipe===1){
+  // LAYOUT 2: KAMERA DIGITAL BIRU (Layar Kamera Jadi Bingkai Foto Utama + Foto Kecil di Pojok)
+  const cam=document.createElement('div');cam.className='cam-wrap';
+  cam.innerHTML=`
+   <div class="cam-lcd" id="clcd_${n}"><div class="cam-rec"><b>●</b> BDAY CAM</div></div>
+   <div class="cam-side"><div class="cam-flash"></div><div class="cam-wheel">MENU</div><div class="cam-badge">20TH</div></div>`;
+  p.appendChild(cam);
+  muatImg(fotoMain,i=>$('clcd_'+n).appendChild(i));
+
+  const sub=document.createElement('div');sub.className='sub-frame';sub.style.cssText='right:5%;bottom:19%;transform:rotate(5deg)';
+  sub.innerHTML=`<div class="isi" id="csub_${n}"></div>`;p.appendChild(sub);
+  muatImg(fotoSub,i=>$('csub_'+n).appendChild(i));
+
+  aset(p,'kue2','left:3%;bottom:17%',102,'🎂');
+  aset(p,'bunga2','left:33%;bottom:16%',92,'🌺');
+  aset(p,'balon2','left:3%;top:11%',76,'🎈');
+ }else if(tipe===2){
+  // LAYOUT 3: FOTO UTAMA BESAR + KALENDER SPESIAL TANGGAL ULTAH
+  const hero=document.createElement('div');hero.className='hero-frame gingham';hero.style.setProperty('--rot','-1.5deg');
+  hero.innerHTML=`<div class="tape biru"></div><div class="isi" id="hf_${n}"></div>`;
+  p.appendChild(hero);
+  muatImg(fotoMain,i=>{if(i.naturalWidth>i.naturalHeight)hero.classList.add('land');$('hf_'+n).appendChild(i)});
+  tambah(p,kalenderHTML());
+  aset(p,'bunga3','left:2%;bottom:17%',102,'💐');
+  aset(p,'kue1','right:2%;bottom:17%',98,'🍰');
+  aset(p,'balon1','left:3%;top:11%',74,'🎈');
  }else{
-  // Variasi C: 1 Foto Utama Besar + 1 Foto Kecil di Pojok Kiri Bawah + Bunga3, Kue1, Balon1
-  fotoUtama(p,fotoMain,bgFile,{rot:-1,gingham:true,tape:'biru',styleExtra:'left:53%;top:14%;width:80%;height:54%'});
-  fotoPendamping(p,fotoExtra,'left:4%;bottom:20%',-6);
-  aset(p,'bunga3','right:2%;bottom:17%',105,'💐');
-  aset(p,'kue1','right:42%;bottom:16%',90,'🍰');
-  aset(p,'balon1','left:3%;top:11%',78,'🎈');
+  // LAYOUT 4: FOTO UTAMA BESAR + STICKY NOTE "A LITTLE REMINDER"
+  const hero=document.createElement('div');hero.className='hero-frame';hero.style.setProperty('--rot','1.2deg');
+  hero.innerHTML=`<div class="tape"></div><div class="isi" id="hf_${n}"></div>`;
+  p.appendChild(hero);
+  muatImg(fotoMain,i=>{if(i.naturalWidth>i.naturalHeight)hero.classList.add('land');$('hf_'+n).appendChild(i)});
+  tambah(p,`<div class="reminder"><b>A little reminder ✨</b><p>The world is brighter because you're in it 💙</p></div>`);
+  aset(p,'kue2','left:2%;bottom:17%',102,'🎂');
+  aset(p,'bunga2','right:2%;bottom:17%',100,'🌷');
+  aset(p,'balon2','left:3%;top:11%',76,'🎈');
  }
 
- // 4. Kotak Ucapan & Motivasi Bawah
  tambah(p,`<div class="pesan">${m}</div>`);
  wadah.appendChild(s);
 });
@@ -373,36 +430,71 @@ function suaraMenang(){ac=ac||new (window.AudioContext||window.webkitAudioContex
   o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}
 
-/* Slideshow Kontrol: Otomatis + Tap Kiri/Kanan */
+/* ===== SLIDESHOW SINKRON DENGAN DURASI VIDEO ===== */
 let timer=null,idxAktif=0,mulaiSlideTime=0;
+// Catat berapa milidetik pengguna menghabiskan waktu di tiap slide saat menggulir/tap
+let durasiPerSlideUser=PESAN.map(()=>DETIK_PER_SLIDE*1000);
+
+function catatDurasiSlide(){
+ const spent=Math.max(900,Math.min(12000,Date.now()-mulaiSlideTime));
+ durasiPerSlideUser[idxAktif]=spent;
+}
+
 function tampilSlide(idx){
  const S=wadah.children,bars=storyBars.children;
- if(idx>=S.length){clearInterval(timer);suaraMenang();$('akhir').style.display='flex';konfeti(220);return;}
- idxAktif=Math.max(0,idx);mulaiSlideTime=Date.now();
+ if(idx>=S.length){
+  clearInterval(timer);
+  suaraMenang();
+  $('akhir').style.display='flex';
+  konfeti(80);
+  return;
+ }
+ idxAktif=Math.max(0,idx);
+ mulaiSlideTime=Date.now();
  [...S].forEach((s,i)=>s.classList.toggle('on',i===idxAktif));
  [...bars].forEach((b,i)=>{b.classList.toggle('done',i<idxAktif);b.firstChild.style.width=i<idxAktif?'100%':'0%'});
- konfeti(65,W/2,H*0.18,true);
+ konfeti(28,W/2,H*0.16,true); // Sedikit konfeti pas pergantian slide saja
 }
 
 function mulaiVideo(){
- layar('video');$('akhir').style.display='none';lagu.currentTime=0;putar();tampilSlide(0);clearInterval(timer);
+ layar('video');$('akhir').style.display='none';
+ durasiPerSlideUser=PESAN.map(()=>DETIK_PER_SLIDE*1000);
+ lagu.currentTime=0;putar();tampilSlide(0);clearInterval(timer);
  timer=setInterval(()=>{
   const elapsed=(Date.now()-mulaiSlideTime)/1000;
   const barAktif=storyBars.children[idxAktif];
   if(barAktif)barAktif.firstChild.style.width=Math.min(100,(elapsed/DETIK_PER_SLIDE)*100)+'%';
-  if(Math.random()<0.35)konfeti(3,0,0,false);
-  if(elapsed>=DETIK_PER_SLIDE)tampilSlide(idxAktif+1);
+  if(elapsed>=DETIK_PER_SLIDE){
+   durasiPerSlideUser[idxAktif]=DETIK_PER_SLIDE*1000;
+   tampilSlide(idxAktif+1);
+  }
  },100);
 }
 
+/* Tap layar: kontrol musik live, efek love, atau pindah slide */
 $('video').onclick=e=>{
  if($('akhir').style.display==='flex')return;
+ // 1. Jika klik tombol Play/Pause di Music Card
+ if(e.target.dataset && e.target.dataset.play){
+  e.stopPropagation();
+  if(lagu.paused){lagu.play();e.target.textContent='⏸';}
+  else{lagu.pause();e.target.textContent='▶';}
+  return;
+ }
+ // 2. Munculkan efek love kecil di titik sentuh (vibes interaktif web)
  const rect=$('video').getBoundingClientRect();
- tampilSlide((e.clientX-rect.left)<rect.width*0.3?idxAktif-1:idxAktif+1);
+ const lx=e.clientX-rect.left,ly=e.clientY-rect.top;
+ const lvPop=document.createElement('div');lvPop.className='pop-love';lvPop.textContent='🩵';
+ lvPop.style.left=lx+'px';lvPop.style.top=ly+'px';st.appendChild(lvPop);
+ setTimeout(()=>lvPop.remove(),900);
+
+ // 3. Catat kecepatan gulir user lalu pindah slide
+ catatDurasiSlide();
+ tampilSlide(lx<rect.width*0.3?idxAktif-1:idxAktif+1);
 };
 $('ulang').onclick=mulaiVideo;
 
-/* ===== GENERATOR VIDEO (FOTO UTAMA + BACKGROUND bg1-bg5 + PNG ASET) ===== */
+/* ===== GENERATOR VIDEO: DURASI TIAP SLIDE MENYESUAIKAN KECEPATAN GULIR USER ===== */
 $('btnDownload').onclick=async()=>{
  const btn=$('btnDownload'),stVid=$('statusVid');
  if(window.location.protocol==='file:'){
@@ -415,15 +507,23 @@ $('btnDownload').onclick=async()=>{
  }
 
  btn.disabled=true;btn.textContent='Merangkai video... ⏳';
- stVid.textContent='Menggabungkan foto utama, background & musik (±12 detik)...';
+ stVid.textContent='Menyesuaikan ritme slide & merender video...';
 
  const loadImage=src=>new Promise(res=>{muatImg(src,im=>res(im),()=>res(null))});
-
  const imgs=(await Promise.all(DAFTAR_FOTO.map(loadImage))).filter(Boolean);
  const bgs=await Promise.all(DAFTAR_BG.map(loadImage));
  const asetKue=await Promise.all(['kue1.png','kue2.png'].map(loadImage));
  const asetBunga=await Promise.all(['bunga1.png','bunga2.png','bunga3.png'].map(loadImage));
  const asetBalon=await Promise.all(['balon1.png','balon2.png'].map(loadImage));
+
+ // Hitung timeline kumulatif sesuai kecepatan tap/gulir user tadi (diskalakan proporsional agar durasi total pas ±12-20 detik)
+ const rawTotal=durasiPerSlideUser.reduce((a,b)=>a+b,0);
+ const skala=Math.min(1,18000/rawTotal);
+ const durasiTiapSlide=durasiPerSlideUser.map(d=>Math.max(900,Math.round(d*skala)));
+ const batasWaktu=[];
+ let akumulasi=0;
+ for(const d of durasiTiapSlide){akumulasi+=d;batasWaktu.push(akumulasi);}
+ const totalDurasi=akumulasi;
 
  const cv=document.createElement('canvas');
  cv.width=540;cv.height=960;
@@ -457,14 +557,10 @@ $('btnDownload').onclick=async()=>{
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),8000);
   btn.disabled=false;btn.textContent='Download Lagi 🎬';
-  stVid.textContent='Selesai! Putar lewat Chrome / VLC / Google Photos 🎉';
+  stVid.textContent='Selesai! Durasi video sudah mengikuti kecepatan gulirmu 🎉';
  };
 
  rec.start();
-
- const totalSlide=PESAN.length;
- const durasiSlide=1500;
- const totalDurasi=totalSlide*durasiSlide;
  const tMulai=performance.now();
 
  function wrapText(ctx,text,x,y,maxWidth,lineHeight){
@@ -481,73 +577,92 @@ $('btnDownload').onclick=async()=>{
 
  await new Promise(resolve=>{
   function draw(now){
-   const rawElapsed=now-tMulai;
-   if(rawElapsed>=totalDurasi){resolve();return;}
-   const elapsed=Math.min(rawElapsed,totalDurasi-1);
-   const idx=Math.max(0,Math.min(totalSlide-1,Math.floor(elapsed/durasiSlide)));
-   const lokalT=(elapsed%durasiSlide)/durasiSlide;
+   const elapsed=now-tMulai;
+   if(elapsed>=totalDurasi){resolve();return;}
+
+   // Cari indeks slide berdasarkan waktu kumulatif kecepatan user
+   let idx=batasWaktu.findIndex(b=>elapsed<b);
+   if(idx<0)idx=PESAN.length-1;
+   const awalSlide=idx===0?0:batasWaktu[idx-1];
+   const lokalT=(elapsed-awalSlide)/durasiTiapSlide[idx];
+
    const im=imgs.length?imgs[idx%imgs.length]:null;
    const bgIm=bgs[idx%bgs.length];
    const teks=PESAN[idx]||PESAN[0];
 
-   // 1. Gambar Background bg1-bg5 penuh layar
+   // 1. Background bg1-bg5
    if(bgIm){
     const sc=Math.max(540/bgIm.naturalWidth,960/bgIm.naturalHeight);
     const sw=540/sc,sh=960/sc;
     c.drawImage(bgIm,(bgIm.naturalWidth-sw)/2,(bgIm.naturalHeight-sh)/2,sw,sh,0,0,540,960);
-    c.fillStyle='rgba(255,255,255,0.22)';
-    c.fillRect(0,0,540,960);
+    c.fillStyle='rgba(255,255,255,0.2)';c.fillRect(0,0,540,960);
    }else{
-    const grad=c.createLinearGradient(0,0,0,960);
-    grad.addColorStop(0,'#8ab5ed');grad.addColorStop(1,'#f8f5ee');
-    c.fillStyle=grad;c.fillRect(0,0,540,960);
+    c.fillStyle='#dce8fa';c.fillRect(0,0,540,960);
    }
 
-   // Konfeti
-   for(let k=0;k<22;k++){
+   // Konfeti minimal (hanya 8 butir lembut)
+   for(let k=0;k<8;k++){
     c.fillStyle=['#ffd86b','#ff7eb6','#4878cf','#ffffff'][k%4];
-    c.fillRect((k*93+elapsed*0.04)%540,(k*141+elapsed*0.2)%960,10,6);
+    c.fillRect((k*131+elapsed*0.03)%540,(k*173+elapsed*0.14)%960,8,5);
    }
 
    // 2. Judul Pill
-   c.fillStyle='rgba(255,255,255,0.92)';
-   c.beginPath();c.roundRect(110,28,320,46,23);c.fill();
-   c.fillStyle='#1b3263';c.font='bold 26px serif';c.textAlign='center';
-   c.fillText(`${JUDUL[idx%JUDUL.length]} • ${NAMA}`,270,58);
+   c.fillStyle='rgba(255,255,255,0.94)';
+   c.beginPath();c.roundRect(100,26,340,46,23);c.fill();
+   c.fillStyle='#1b3263';c.font='bold 25px serif';c.textAlign='center';
+   c.fillText(`${JUDUL[idx%JUDUL.length]} • ${NAMA}`,270,56);
 
-   // 3. Foto Utama Besar di Tengah (Dominan & Jelas)
+   // 3. Bingkai Foto Utama Sesuai Tipe Layout (Music Card / Kamera Biru / Polaroid)
    const isLand=im?im.naturalWidth>im.naturalHeight:false;
-   const bw=isLand?470:410,bh=isLand?330:510;
-   const bx=(540-bw)/2,by=isLand?195:110;
-
-   c.save();
-   c.fillStyle='#ffffff';
-   c.shadowColor='rgba(21,45,99,0.32)';c.shadowBlur=24;
-   c.fillRect(bx-14,by-14,bw+28,bh+46);
-   c.shadowBlur=0;
-   c.fillStyle='rgba(142,185,245,0.88)';
-   c.fillRect(bx+bw/2-45,by-24,90,22);
-
-   if(im){
-    const scale=Math.max(bw/im.naturalWidth,bh/im.naturalHeight)*(1+lokalT*0.06);
-    const sw=bw/scale,sh=bh/scale;
-    const sx=(im.naturalWidth-sw)/2,sy=(im.naturalHeight-sh)/2;
-    c.drawImage(im,sx,sy,sw,sh,bx,by,bw,bh);
+   if(idx%4===0){
+    // Music Player Frame di Video
+    c.fillStyle='rgba(255,255,255,0.96)';
+    c.beginPath();c.roundRect(45,95,450,585,26);c.fill();
+    const pw=418,ph=isLand?300:440,px=61,py=112;
+    if(im){
+     const sc=Math.max(pw/im.naturalWidth,ph/im.naturalHeight)*(1+lokalT*0.05);
+     c.drawImage(im,(im.naturalWidth-pw/sc)/2,(im.naturalHeight-ph/sc)/2,pw/sc,ph/sc,px,py,pw,ph);
+    }
+    c.fillStyle='#1b3263';c.font='bold 20px sans-serif';c.textAlign='left';
+    c.fillText(`Birthday Song — ${NAMA}`,65,585);
+    c.fillStyle='#cbdcf7';c.fillRect(65,605,410,6);
+    c.fillStyle='#4878cf';c.fillRect(65,605,410*lokalT,6);
+    c.fillStyle='#1b3263';c.font='bold 24px sans-serif';c.textAlign='center';
+    c.fillText('⏮    ⏸    ⏭',270,652);
+   }else if(idx%4===1){
+    // Kamera Digital Biru di Video
+    c.fillStyle='#4979cf';c.beginPath();c.roundRect(35,140,470,450,30);c.fill();
+    c.strokeStyle='#ffffff';c.lineWidth=4;c.stroke();
+    const lw=315,lh=410,lx=52,ly=160;
+    if(im){
+     const sc=Math.max(lw/im.naturalWidth,lh/im.naturalHeight)*(1+lokalT*0.05);
+     c.drawImage(im,(im.naturalWidth-lw/sc)/2,(im.naturalHeight-lh/sc)/2,lw/sc,lh/sc,lx,ly,lw,lh);
+    }
+    c.fillStyle='#ffffff';c.beginPath();c.arc(432,365,36,0,Math.PI*2);c.fill();
+    c.fillStyle='#1b3263';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText('20TH',432,370);
+   }else{
+    // Polaroid Besar di Video
+    const bw=isLand?460:400,bh=isLand?325:495;
+    const bx=(540-bw)/2,by=isLand?195:105;
+    c.fillStyle='#ffffff';c.fillRect(bx-14,by-14,bw+28,bh+46);
+    if(im){
+     const sc=Math.max(bw/im.naturalWidth,bh/im.naturalHeight)*(1+lokalT*0.05);
+     c.drawImage(im,(im.naturalWidth-bw/sc)/2,(im.naturalHeight-bh/sc)/2,bw/sc,bh/sc,bx,by,bw,bh);
+    }
    }
-   c.restore();
 
-   // 4. Kue, Bunga & Balon di pinggir (tidak menutupi foto utama)
+   // 4. Kue, Bunga & Balon di pinggir
    const kImg=asetKue[idx%asetKue.length];
    const bImg=asetBunga[idx%asetBunga.length];
    const blImg=asetBalon[idx%asetBalon.length];
-   if(kImg)c.drawImage(kImg,16,565,120,120);
-   if(bImg)c.drawImage(bImg,404,560,120,120);
-   if(blImg)c.drawImage(blImg,435,75,85,105);
+   if(kImg)c.drawImage(kImg,16,565,115,115);
+   if(bImg)c.drawImage(bImg,408,560,115,115);
+   if(blImg)c.drawImage(blImg,435,75,80,100);
 
    // 5. Kotak Ucapan Bawah
    c.fillStyle='rgba(255,255,255,0.96)';
    c.beginPath();c.roundRect(24,710,492,195,20);c.fill();
-   c.strokeStyle='#8eb9f5';c.lineWidth=3;c.stroke();
+   c.strokeStyle='#ffd05b';c.lineWidth=3;c.stroke();
 
    c.fillStyle='#1b3263';c.font='bold 21px sans-serif';c.textAlign='center';
    wrapText(c,teks,270,807,445,28);
