@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ HBD ke-20 My Bestie! — Level 20 Unlocked ★</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --win-border: #4c3b78;
+            --win-bar: linear-gradient(90deg, #ff9ce3, #c4b5fd);
+            --pastel-pink: #ff85c0;
+            --pastel-purple: #a78bfa;
+            --pastel-cyan: #7ce8ff;
+            --sun-yellow: #fef08a;
+            --text-dark: #2e235c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(180deg, #d8ccff 0%, #fbd5f0 45%, #dbeafe 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Grid pixel halus di background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ================= PIXEL BALLOONS BACKGROUND ================= */
+        .balloon-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .pixel-balloon-wrap {
+            position: absolute;
+            bottom: -120px;
+            cursor: pointer;
+            pointer-events: auto;
+            animation: floatUp linear infinite;
+            transition: transform 0.15s;
+        }
+        .pixel-balloon-wrap:hover {
+            transform: scale(1.12);
+        }
+
+        /* Bentuk balon pixel menggunakan box-shadow / grid */
+        .pixel-balloon {
+            width: 36px;
+            height: 42px;
+            position: relative;
+            background: var(--b-color, #ff6b9d);
+            box-shadow: 
+                inset -6px -6px 0 rgba(0,0,0,0.15),
+                inset 6px 6px 0 rgba(255,255,255,0.45),
+                0 -4px 0 var(--win-border),
+                0 4px 0 var(--win-border),
+                -4px 0 0 var(--win-border),
+                4px 0 0 var(--win-border);
+            image-rendering: pixelated;
+        }
+        /* Kilau putih pixel di balon */
+        .pixel-balloon::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: 6px;
+            height: 10px;
+            background: #fff;
+        }
+        /* Simpul & tali balon */
+        .pixel-balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--win-border);
+            box-shadow: 0 -20px 0 2px var(--b-color, #ff6b9d);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-3deg); opacity: 0.95; }
+            50% { transform: translateY(-55vh) rotate(4deg); }
+            100% { transform: translateY(-120vh) rotate(-3deg); opacity: 0.9; }
+        }
+
+        /* ================= WEB NAVBAR & BUNTING FLAGS ================= */
+        .web-navbar {
+            background: #3b2d63;
+            color: #fff;
+            border-bottom: 3px solid var(--win-border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(46, 35, 92, 0.2);
+        }
+
+        .nav-inner {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            color: #fef08a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 2px 2px 0 #db2777;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .nav-btn:hover {
+            background: #ff85c0;
+            border-color: #fff;
+            color: #2e235c;
+            font-weight: bold;
+        }
+
+        /* Bendera Pesta Pixel di bawah navbar */
+        .party-bunting {
+            width: 100%;
+            height: 16px;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #ff6b9d 0px, #ff6b9d 16px,
+                transparent 16px, transparent 20px,
+                #fde047 20px, #fde047 36px,
+                transparent 36px, transparent 40px,
+                #7ce8ff 40px, #7ce8ff 56px,
+                transparent 56px, transparent 60px,
+                #c084fc 60px, #c084fc 76px,
+                transparent 76px, transparent 80px
+            );
+            clip-path: polygon(
+                0 0, 100% 0, 100% 4px,
+                98% 100%, 96% 4px, 94% 100%, 92% 4px, 90% 100%, 88% 4px, 86% 100%, 84% 4px, 82% 100%, 80% 4px,
+                78% 100%, 76% 4px, 74% 100%, 72% 4px, 70% 100%, 68% 4px, 66% 100%, 64% 4px, 62% 100%, 60% 4px,
+                58% 100%, 56% 4px, 54% 100%, 52% 4px, 50% 100%, 48% 4px, 46% 100%, 44% 4px, 42% 100%, 40% 4px,
+                38% 100%, 36% 4px, 34% 100%, 32% 4px, 30% 100%, 28% 4px, 26% 100%, 24% 4px, 22% 100%, 20% 4px,
+                18% 100%, 16% 4px, 14% 100%, 12% 4px, 10% 100%, 8% 4px, 6% 100%, 4% 4px, 2% 100%, 0 4px
+            );
+            position: relative;
+            z-index: 45;
+        }
+
+        /* ================= MAIN WEB CONTAINER (2-COLUMN DASHBOARD) ================= */
+        .web-container {
+            max-width: 1020px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Hero Banner Web */
+        .hero-banner {
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid var(--win-border);
+            border-radius: 16px;
+            box-shadow: 6px 6px 0 rgba(76, 59, 120, 0.35);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .os-titlebar {
+            background: var(--win-bar);
+            padding: 7px 14px;
+            border-bottom: 2.5px solid var(--win-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Silkscreen', monospace;
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .os-controls { display: flex; gap: 4px; }
+        .os-ctrl {
+            width: 14px; height: 14px;
+            background: #fff;
+            border: 1.5px solid var(--win-border);
+            border-radius: 3px;
+            font-size: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .hero-body {
+            padding: 22px 24px;
+            background: radial-gradient(circle at top right, #fff0f8, #f3e8ff 70%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--sun-yellow);
+            border: 2px solid var(--win-border);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            margin-bottom: 10px;
+            box-shadow: 3px 3px 0 var(--win-border);
+        }
+
+        .hero-title {
+            font-size: 28px;
+            line-height: 1.2;
+            color: #db2777;
+            margin-bottom: 8px;
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #4c3d7a;
+        }
+
+        /* Dashboard Grid: Kiri Sidebar (Kue + Music), Kanan Konten Utama */
+        .web-grid {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 840px) {
+            .web-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar-col, .main-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .os-window {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid var(--win-border);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 rgba(76, 59, 120, 0.3);
+            overflow: hidden;
+        }
+
+        .os-content { padding: 16px; }
+
+        .ctrl-btn {
+            background: #fce7f3;
+            border: 2px solid var(--win-border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 10px;
+            cursor: pointer;
+            color: var(--text-dark);
+            box-shadow: 2px 2px 0 var(--win-border);
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        .ctrl-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+        /* ================= PIXEL ART BIRTHDAY CAKE (INTERAKTIF) ================= */
+        .cake-stage {
+            background: linear-gradient(180deg, #fff5fb 0%, #ede9fe 100%);
+            border: 2px dashed #c084fc;
+            border-radius: 12px;
+            padding: 18px 12px 14px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pixel-cake-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px auto 14px;
+            cursor: pointer;
+            image-rendering: pixelated;
+        }
+
+        /* Lilin & Api Pixel */
+        .candles-row {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 2px;
+        }
+
+        .pixel-candle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pixel-flame {
+            width: 8px;
+            height: 12px;
+            background: #fbbf24;
+            box-shadow: 
+                0 -3px 0 #fef08a,
+                -3px 0 0 #f97316,
+                3px 0 0 #f97316,
+                0 0 10px #fde047;
+            margin-bottom: 3px;
+            animation: flickerFlame 0.35s infinite alternate;
+        }
+
+        .pixel-flame.out {
+            opacity: 0;
+            animation: none;
+        }
+
+        .pixel-smoke {
+            width: 6px;
+            height: 6px;
+            background: #9ca3af;
+            opacity: 0;
+            margin-bottom: 3px;
+        }
+        .pixel-smoke.rising {
+            animation: smokeRise 1.2s ease-out forwards;
+        }
+
+        @keyframes flickerFlame {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.15, 0.9) translateY(-1px); }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.9; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-18px) translateX(6px); }
+        }
+
+        .candle-stick {
+            width: 8px;
+            height: 22px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ffffff,
+                #ffffff 4px,
+                #f472b6 4px,
+                #f472b6 8px
+            );
+            border: 2px solid var(--win-border);
+        }
+
+        /* Tingkat Atas Kue Bolu */
+        .cake-tier-top {
+            width: 112px;
+            height: 34px;
+            background: #fbcfe8;
+            border: 3px solid var(--win-border);
+            position: relative;
+            box-shadow: inset -6px 0 0 #f472b6;
+        }
+        /* Lelehan krim putih/stroberi */
+        .cake-tier-top::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 10px;
+            background: #fff;
+            box-shadow: 
+                0 4px 0 -1px #fff,
+                12px 6px 0 -2px #fff,
+                36px 7px 0 -2px #fff,
+                64px 5px 0 -2px #fff,
+                88px 7px 0 -2px #fff;
+        }
+        /* Ceri pixel merah */
+        .cake-tier-top::after {
+            content: '20';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #be185d;
+        }
+
+        /* Tingkat Bawah Kue Bolu */
+        .cake-tier-bottom {
+            width: 156px;
+            height: 42px;
+            background: #fde047;
+            border: 3px solid var(--win-border);
+            border-top: none;
+            position: relative;
+            box-shadow: inset -8px 0 0 #facc15;
+        }
+        .cake-tier-bottom::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 11px;
+            background: #ff85c0;
+            box-shadow:
+                10px 6px 0 -2px #ff85c0,
+                38px 8px 0 -2px #ff85c0,
+                72px 6px 0 -2px #ff85c0,
+                108px 8px 0 -2px #ff85c0,
+                134px 5px 0 -2px #ff85c0;
+        }
+        /* Hiasan bintik sprinkles */
+        .cake-tier-bottom::after {
+            content: '★  ♥  ★  ♥  ★';
+            position: absolute;
+            bottom: 6px;
+            left: 0; right: 0;
+            font-size: 9px;
+            color: #db2777;
+            letter-spacing: 2px;
+        }
+
+        /* Piring Kue Pixel */
+        .cake-plate {
+            width: 184px;
+            height: 10px;
+            background: #e0e7ff;
+            border: 3px solid var(--win-border);
+            border-top: none;
+            box-shadow: 0 4px 0 rgba(76, 59, 120, 0.25);
+        }
+
+        /* ================= MUSIC PLAYER ================= */
+        .jewel-showcase {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cd-case {
+            width: 76px;
+            height: 74px;
+            background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+            border: 2.5px solid var(--win-border);
+            border-radius: 8px;
+            padding: 4px;
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .cd-spin-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff9ce3, #7ce8ff, #fde047, #c4b5fd, #ff9ce3);
+            border: 2px solid var(--win-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cd-spin-ring::after {
+            content: '♪';
+            width: 20px; height: 20px;
+            background: #fff;
+            border: 2px solid var(--win-border);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px;
+        }
+        .spin { animation: spinCD 3s linear infinite; }
+        @keyframes spinCD { 100% { transform: rotate(360deg); } }
+
+        .waveform {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 18px;
+            gap: 3px;
+            margin: 8px 0 12px;
+        }
+        .bar {
+            flex: 1;
+            background: #c4b5fd;
+            border-radius: 99px;
+            transition: height 0.2s;
+        }
+        .playing .bar {
+            animation: bounceWave 0.6s infinite alternate;
+            background: #f472b6;
+        }
+        .bar:nth-child(odd) { animation-delay: 0.2s; }
+        .bar:nth-child(3n) { animation-delay: 0.4s; }
+        @keyframes bounceWave {
+            0% { height: 25%; }
+            100% { height: 100%; }
+        }
+
+        /* ================= INTERACTIVE CHAPTER TABS + CARDS ================= */
+        .chapter-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tab-pill {
+            background: #fff;
+            border: 2px solid var(--win-border);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 10px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--win-border);
+        }
+        .tab-pill.active {
+            background: var(--sun-yellow);
+            font-weight: bold;
+        }
+
+        .chapter-card {
+            position: relative;
+        }
+
+        .story-layout {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        @media (max-width: 540px) {
+            .story-layout { flex-direction: column; align-items: stretch; }
+        }
+
+        .story-frame {
+            width: 145px;
+            aspect-ratio: 3 / 4;
+            border-radius: 10px;
+            border: 2.5px solid var(--win-border);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            background: #fff0fa;
+        }
+        @media (max-width: 540px) {
+            .story-frame { width: 100%; aspect-ratio: 4 / 3; }
+        }
+
+        .story-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .baby-illustration {
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fef9c3, #fce7f3);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 10px;
+        }
+
+        .chapter-seal {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 245, 252, 0.96);
+            z-index: 12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .chapter-seal.unlocked {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        .secret-whisper {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: #fef9c3;
+            border: 1.5px dashed #d97706;
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: #78350f;
+            display: none;
+        }
+        .secret-whisper.show { display: block; }
+
+        /* ================= STICKY NOTE SOBEK ================= */
+        .sticky-pad-box {
+            position: relative;
+            width: 100%;
+            min-height: 195px;
+            border: 2px solid var(--win-border);
+            border-radius: 10px;
+            background: #fff;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sticky-reveal {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            min-height: 195px;
+            background: #fdf4ff;
+        }
+
+        .sticky-reveal img {
+            width: 82px; height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--win-border);
+            flex-shrink: 0;
+        }
+
+        .sticky-cover {
+            position: absolute;
+            inset: 0;
+            background-color: #fef08a;
+            background-image: linear-gradient(rgba(107, 91, 149, 0.14) 1px, transparent 1px);
+            background-size: 100% 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            transform-origin: top left;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+        .sticky-cover.ripping {
+            transform: translateY(115%) rotate(16deg) skewX(-8deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ================= WEB FOOTER ================= */
+        .web-footer {
+            max-width: 1020px;
+            margin: 24px auto 0;
+            padding: 16px;
+            background: #3b2d63;
+            color: #fff;
+            border: 3px solid var(--win-border);
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 10px;
+        }
+
+        .start-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(46, 35, 92, 0.88);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="./lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- BALON PIXEL MELAYANG DI LATAR BELAKANG (BISA DIKLIK PECAH!) -->
+    <div class="balloon-container" id="balloonField"></div>
+
+    <!-- POPUP PEMBUKA -->
+    <div class="start-modal" id="startModal">
+        <div class="os-window" style="max-width: 390px; width: 100%; text-align: center;">
+            <div class="os-titlebar">
+                <span>🎂 PARTY_INVITATION_20.EXE</span>
+                <div class="os-controls"><div class="os-ctrl">♥</div></div>
+            </div>
+            <div class="os-content" style="padding: 24px 20px; background: #fff7fc;">
+                <div style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #db2777; margin-bottom: 12px;">
+                    ★ HAPPY 20TH BIRTHDAY ★
+                </div>
+                <p style="font-size: 13.5px; line-height: 1.6; color: #4c3d7a; margin-bottom: 18px;">
+                    Selamat datang di web spesial ulang tahunmu! Ada <strong>kue bolu pixel</strong> yang lilinnya bisa kamu tiup, balon yang bisa dipecahin, dan 4 babak cerita perjalananmu.
+                </p>
+                <button class="ctrl-btn" style="width: 100%; padding: 12px; background: #ff85c0; color: #fff; font-size: 11px;" onclick="mulaiCerita()">
+                    🎉 MASUK KE PESTA & TIUP LILIN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEB NAVIGATION BAR -->
+    <header class="web-navbar">
+        <div class="nav-inner">
+            <div class="brand-logo">
+                <span>🎂</span> BESTIE_BDAY.WEB
+            </div>
+            <nav class="nav-links">
+                <a href="#top" class="nav-btn">🏠 Beranda</a>
+                <a href="#kue-ultah" class="nav-btn">🎂 Kue Bolu</a>
+                <a href="#babak-cerita" class="nav-btn">📖 4 Babak</a>
+                <a href="#catatan-sobek" class="nav-btn">💌 Catatan</a>
+                <button class="nav-btn" style="background: #fde047; color: #2e235c; font-weight: bold;" onclick="fireConfetti()">🎉 Confetti!</button>
+            </nav>
+        </div>
+    </header>
+    <div class="party-bunting"></div>
+
+    <!-- MAIN WEB CONTENT -->
+    <main class="web-container" id="top">
+
+        <!-- HERO BANNER -->
+        <section class="hero-banner">
+            <div class="os-titlebar">
+                <span>🌐 https://selamat-ulang-tahun-ke-20.bestie/</span>
+                <div class="os-controls"><div class="os-ctrl">_</div><div class="os-ctrl">□</div><div class="os-ctrl">×</div></div>
+            </div>
+            <div class="hero-body">
+                <div class="hero-text">
+                    <div class="hero-badge">✨ LEVEL 20 UNLOCKED • 05 DES 2026 ✨</div>
+                    <h1 class="hero-title">Happy 20th Birthday, Bestie! 🎈🎂</h1>
+                    <p class="hero-desc">
+                        Hari ini resmi masuk kepala dua! Jelajahi halaman web ini: tiup lilin kue pixel di sebelah kiri, pecahin balon-balon yang terbang, dan buka satu per satu babak perjalananmu.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="ctrl-btn" style="background: var(--sun-yellow); padding: 10px 14px;" onclick="bukaSemuaBabak()">
+                        🔓 BUKA SEMUA BABAK
+                    </button>
+                    <button class="ctrl-btn" style="background: #7ce8ff; padding: 10px 14px;" onclick="spawnExtraBalloons()">
+                        🎈 LEPAS 10 BALON PIXEL
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-COLUMN WEB LAYOUT -->
+        <div class="web-grid">
+
+            <!-- KOLOM KIRI (SIDEBAR INTERAKTIF: KUE BOLU PIXEL + MUSIC + STICKY NOTE) -->
+            <aside class="sidebar-col">
+
+                <!-- WIDGET 1: KUE BOLU ULANG TAHUN PIXEL ART -->
+                <div class="os-window" id="kue-ultah">
+                    <div class="os-titlebar">
+                        <span>🎂 KUE_BOLU_PIXEL.EXE</span>
+                        <div class="os-controls"><div class="os-ctrl">★</div></div>
+                    </div>
+                    <div class="os-content">
+                        <div class="cake-stage">
+                            <div style="font-family: 'Silkscreen', monospace; font-size: 10px; color: #db2777; font-weight: bold;">
+                                MAKE A WISH & TIUP LILINNYA!
+                            </div>
+
+                            <!-- PIXEL CAKE ART -->
+                            <div class="pixel-cake-box" onclick="tiupLilin()" title="Klik kue buat tiup / nyalain lilin!">
+                                <div class="candles-row">
+                                    <div class="pixel-candle">
+                                        <div class="pixel-smoke" id="smoke1"></div>
+                                        <div class="pixel-flame" id="flame1"></div>
+                                        <div class="candle-stick"></div>
+                                    </div>
+                                    <div class="pixel-candle">
+                                        <div class="pixel-smoke" id="smoke2"></div>
+                                        <div class="pixel-flame" id="flame2"></div>
+                                        <div class="candle-stick"></div>
+                                    </div>
+                                    <div class="pixel-candle">
+                                        <div class="pixel-smoke" id="smoke3"></div>
+                                        <div class="pixel-flame" id="flame3"></div>
+                                        <div class="candle-stick"></div>
+                                    </div>
+                                </div>
+                                <div class="cake-tier-top"></div>
+                                <div class="cake-tier-bottom"></div>
+                                <div class="cake-plate"></div>
+                            </div>
+
+                            <p id="cakeStatus" style="font-size: 12px; color: #4c3d7a; margin-bottom: 10px; font-weight: 600;">
+                                Lilin menyala! Ucapkan doa dulu lalu klik tombol di bawah 👇
+                            </p>
+
+                            <button class="ctrl-btn" id="blowBtn" style="width: 100%; background: #ff85c0; color: #fff;" onclick="tiupLilin()">
+                                🌬️ TIUP LILIN SEKARANG!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIDGET 2: BDAY PLAYER 2000 -->
+                <div class="os-window" id="playerGroup">
+                    <div class="os-titlebar">
+                        <span>🎧 BdayPlayer 2000</span>
+                        <div class="os-controls"><div class="os-ctrl">♪</div></div>
+                    </div>
+                    <div class="os-content">
+                        <div class="jewel-showcase">
+                            <div class="cd-case" onclick="toggleAudio()">
+                                <div class="cd-spin-ring" id="cdDisc"></div>
+                            </div>
+                            <div>
+                                <div style="font-family: 'Silkscreen', monospace; font-size: 9px; color: #db2777;">SOUNDTRACK ULTAH</div>
+                                <div style="font-size: 14px; font-weight: 700; margin: 2px 0;">Kenangan 20 Tahun.mp3</div>
+                                <div style="font-size: 11px; color: #6b5b95;" id="songStatus">Klik play buat dengerin</div>
+                            </div>
+                        </div>
+
+                        <div class="waveform">
+                            <div class="bar" style="height: 40%;"></div><div class="bar" style="height: 80%;"></div>
+                            <div class="bar" style="height: 55%;"></div><div class="bar" style="height: 95%;"></div>
+                            <div class="bar" style="height: 35%;"></div><div class="bar" style="height: 75%;"></div>
+                            <div class="bar" style="height: 90%;"></div><div class="bar" style="height: 50%;"></div>
+                            <div class="bar" style="height: 70%;"></div><div class="bar" style="height: 85%;"></div>
+                        </div>
+
+                        <button class="ctrl-btn" style="width: 100%;" onclick="toggleAudio()" id="playBtn">▶ PLAY MUSIK</button>
+                    </div>
+                </div>
+
+                <!-- WIDGET 3: STICKY NOTE SOBEK -->
+                <div class="os-window" id="catatan-sobek">
+                    <div class="os-titlebar">
+                        <span>📝 STICKY_MEMO (SOBEK!)</span>
+                        <div class="os-controls"><div class="os-ctrl">✂</div></div>
+                    </div>
+                    <div class="os-content" style="padding: 12px;">
+                        <div class="sticky-pad-box" onclick="handleStickyRip()">
+                            <div class="sticky-reveal">
+                                <img id="stickyPhoto" src="./foto1.jpg" alt="Kenangan" onerror="this.src='https://placehold.co/200x280/f3a6d8/2e235c?text=FOTO+1'">
+                                <div style="flex: 1; text-align: left;">
+                                    <span style="display: inline-block; background: #fce7f3; border: 1.5px solid #f472b6; color: #db2777; font-family: 'Silkscreen', monospace; font-size: 8.5px; padding: 2px 6px; border-radius: 5px; margin-bottom: 5px;" id="stickyCounter">CATATAN 1 / 3</span>
+                                    <p style="font-size: 11.5px; line-height: 1.45; color: var(--text-dark); font-weight: 600;" id="stickyText">
+                                        Jangan pernah ragu sama kemampuanmu sendiri ya! ✨
+                                    </p>
+                                    <div style="margin-top: 8px; font-family: 'Silkscreen', monospace; font-size: 8.5px; color: #7c3aed;">
+                                        ✂️ Klik lagi buat sobek berikutnya!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sticky-cover" id="stickyCover">
+                                <span style="font-size: 26px;">💌</span>
+                                <strong style="font-size: 12px; margin-top: 4px;" id="coverTitle">CATATAN KECIL #1</strong>
+                                <span style="font-size: 10.5px; color: #5b4b8a; margin-top: 2px;">Sobek kertas ini buat lihat foto & pesan!</span>
+                                <div style="margin-top: 8px; background: #ff85c0; color: #fff; border: 2px solid var(--win-border); font-family: 'Silkscreen', monospace; font-size: 9px; padding: 4px 10px; border-radius: 99px; box-shadow: 2px 2px 0 var(--win-border);">
+                                    ✂️ KLIK BUAT SOBEK
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- KOLOM KANAN (MAIN CONTENT: 4 BABAK PERJALANAN & HARAPAN) -->
+            <div class="main-col" id="babak-cerita">
+
+                <!-- Filter / Lompat Cepat Babak (Biar berasa navigasi web) -->
+                <div class="os-window">
+                    <div class="os-titlebar">
+                        <span>🗂️ ARSIP_PERJALANAN_20_TAHUN</span>
+                        <div class="os-controls"><div class="os-ctrl">4</div></div>
+                    </div>
+                    <div class="os-content" style="padding: 12px 16px;">
+                        <div style="font-size: 12px; color: #4c3d7a; margin-bottom: 8px;">
+                            Pilih babak untuk melompat atau buka segel ceritanya satu per satu:
+                        </div>
+                        <div class="chapter-tabs">
+                            <a href="#babak1" class="tab-pill active" style="text-decoration:none; color:inherit;">🍼 01. Orok</a>
+                            <a href="#babak2" class="tab-pill" style="text-decoration:none; color:inherit;">🎒 02. Tumbuh</a>
+                            <a href="#babak3" class="tab-pill" style="text-decoration:none; color:inherit;">💪 03. Berjuang</a>
+                            <a href="#babak4" class="tab-pill" style="text-decoration:none; color:inherit;">👑 04. 20 Tahun</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BABAK 1 -->
+                <article class="os-window chapter-card" id="babak1">
+                    <div class="chapter-seal" id="seal1">
+                        <span style="font-size: 28px;">🍼</span>
+                        <strong style="font-size: 13px; margin: 6px 0 4px;">Babak 1: Fase Orok (0 Tahun)</strong>
+                        <span style="font-size: 11px; color: #6b5b95; margin-bottom: 10px;">Awal mula semuanya dimulai</span>
+                        <button class="ctrl-btn" onclick="bukaBabak('seal1')">🔓 BUKA BABAK 1</button>
+                    </div>
+                    <div class="os-titlebar">
+                        <span>🍼 BABAK 01 • 0 TAHUN (OROK)</span>
+                        <div class="os-controls"><div class="os-ctrl">★</div></div>
+                    </div>
+                    <div class="os-content story-layout">
+                        <div class="story-frame">
+                            <div class="baby-illustration">
+                                <span style="font-size: 46px;">👶🍼</span>
+                                <span style="font-family: 'Silkscreen', monospace; font-size: 9px; margin-top: 6px; color: #db2777;">NEW PLAYER<br>SPAWNED!</span>
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 17px; color: #db2777; margin-bottom: 6px;">Lahir & Disayang Penuh Cinta</h3>
+                            <p style="font-size: 13.5px; line-height: 1.55; color: #3b2d63;">
+                                Dari bayi mungil yang belum kenal masalah apa-apa, cuma tahu nangis, tidur, dan bikin seisi rumah senyum tiap kali ngelihat tingkah lucumu.
+                            </p>
+                            <button class="ctrl-btn" style="margin-top: 10px; background: #fef9c3;" onclick="toggleBisikan('bisik1')">
+                                💌 Intip Pesan Singkat
+                            </button>
+                            <div class="secret-whisper" id="bisik1">
+                                "Dari sini perjalanan panjang kamu dimulai, sekecil itu tapi penuh arti."
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BABAK 2 -->
+                <article class="os-window chapter-card" id="babak2">
+                    <div class="chapter-seal" id="seal2">
+                        <span style="font-size: 28px;">🎒</span>
+                        <strong style="font-size: 13px; margin: 6px 0 4px;">Babak 2: Masa Tumbuh</strong>
+                        <span style="font-size: 11px; color: #6b5b95; margin-bottom: 10px;">Belajar melangkah & mengenal dunia</span>
+                        <button class="ctrl-btn" onclick="bukaBabak('seal2')">🔓 BUKA BABAK 2</button>
+                    </div>
+                    <div class="os-titlebar">
+                        <span>🎒 BABAK 02 • MASA TUMBUH</span>
+                        <div class="os-controls"><div class="os-ctrl">★</div></div>
+                    </div>
+                    <div class="os-content story-layout">
+                        <div class="story-frame">
+                            <img src="./foto1.jpg" alt="Masa Tumbuh" onerror="this.src='https://placehold.co/300x400/f3a6d8/2e235c?text=FOTO+1'">
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 17px; color: #db2777; margin-bottom: 6px;">Mulai Belajar & Punya Mimpi</h3>
+                            <p style="font-size: 13.5px; line-height: 1.55; color: #3b2d63;">
+                                Pelan-pelan tumbuh besar, belajar banyak hal baru, ketemu orang-orang yang datang dan pergi, serta mulai menyusun harapan tentang masa depan.
+                            </p>
+                            <button class="ctrl-btn" style="margin-top: 10px; background: #fef9c3;" onclick="toggleBisikan('bisik2')">
+                                💌 Intip Pesan Singkat
+                            </button>
+                            <div class="secret-whisper" id="bisik2">
+                                "Setiap langkah kecil waktu itu bikin kamu jadi pribadi yang lebih peka."
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BABAK 3 -->
+                <article class="os-window chapter-card" id="babak3">
+                    <div class="chapter-seal" id="seal3">
+                        <span style="font-size: 28px;">💪</span>
+                        <strong style="font-size: 13px; margin: 6px 0 4px;">Babak 3: Fase Perjuangan</strong>
+                        <span style="font-size: 11px; color: #6b5b95; margin-bottom: 10px;">Bertahan di tengah capek & proses</span>
+                        <button class="ctrl-btn" onclick="bukaBabak('seal3')">🔓 BUKA BABAK 3</button>
+                    </div>
+                    <div class="os-titlebar">
+                        <span>💪 BABAK 03 • PERJUANGAN & TANGGUH</span>
+                        <div class="os-controls"><div class="os-ctrl">★</div></div>
+                    </div>
+                    <div class="os-content story-layout">
+                        <div class="story-frame">
+                            <img src="./foto2.jpg" alt="Fase Perjuangan" onerror="this.src='https://placehold.co/300x400/c4b5fd/2e235c?text=FOTO+2'">
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 17px; color: #db2777; margin-bottom: 6px;">Capek, Jatuh, Tapi Tetap Bangkit</h3>
+                            <p style="font-size: 13.5px; line-height: 1.55; color: #3b2d63;">
+                                Nggak semua hari berjalan mulus. Ada kalanya lelah, bingung, dan pengen nyerah—tapi kamu selalu nemuin alasan buat berdiri lagi sampai hari ini.
+                            </p>
+                            <button class="ctrl-btn" style="margin-top: 10px; background: #fef9c3;" onclick="toggleBisikan('bisik3')">
+                                💌 Intip Pesan Singkat
+                            </button>
+                            <div class="secret-whisper" id="bisik3">
+                                "Aku bangga banget kamu nggak berhenti di hari-hari terberatmu."
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BABAK 4 -->
+                <article class="os-window chapter-card" id="babak4">
+                    <div class="chapter-seal" id="seal4">
+                        <span style="font-size: 28px;">👑</span>
+                        <strong style="font-size: 13px; margin: 6px 0 4px;">Babak 4: Resmi 20 Tahun!</strong>
+                        <span style="font-size: 11px; color: #6b5b95; margin-bottom: 10px;">Chapter baru dimulai hari ini</span>
+                        <button class="ctrl-btn" style="background: var(--sun-yellow);" onclick="bukaBabak('seal4')">👑 BUKA BABAK 20 TAHUN</button>
+                    </div>
+                    <div class="os-titlebar">
+                        <span>👑 BABAK 04 • USIA 20 TAHUN</span>
+                        <div class="os-controls"><div class="os-ctrl">♥</div></div>
+                    </div>
+                    <div class="os-content story-layout">
+                        <div class="story-frame">
+                            <img src="./foto3.jpg" alt="20 Tahun" onerror="this.src='https://placehold.co/300x400/7ce8ff/2e235c?text=FOTO+3'">
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 17px; color: #db2777; margin-bottom: 6px;">Selamat Datang di Usia 20! 🎉</h3>
+                            <p style="font-size: 13.5px; line-height: 1.55; color: #3b2d63;">
+                                Hari ini kamu genap 20 tahun. Semoga langkah ke depannya penuh kabar baik, kesehatan, rezeki yang cukup, dan hal-hal manis yang layak kamu terima.
+                            </p>
+                            <button class="ctrl-btn" style="margin-top: 10px; background: #fef9c3;" onclick="toggleBisikan('bisik4')">
+                                💌 Intip Pesan Singkat
+                            </button>
+                            <div class="secret-whisper" id="bisik4">
+                                "Selamat ulang tahun ke-20, bestie. Semoga tahun ini jauh lebih ramah buat kamu."
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KARTU DOA PENUTUP -->
+                <section class="os-window">
+                    <div class="os-titlebar">
+                        <span>💖 HARAPAN_UTAMA_20_TAHUN.TXT</span>
+                        <div class="os-controls"><div class="os-ctrl">♥</div></div>
+                    </div>
+                    <div class="os-content" style="background: #fff9fa;">
+                        <h3 style="font-size: 16px; color: #db2777; margin-bottom: 8px;">Satu Doa Spesial Buat Kamu 🥂✨</h3>
+                        <p style="font-size: 13.5px; line-height: 1.6; color: #3b2d63; margin-bottom: 12px;">
+                            Semoga di usia ke-20 ini kamu makin sayang sama diri sendiri, selalu dikelilingi orang-orang tulus, dimudahkan segala urusannya, dan nggak pernah kehabisan alasan buat tersenyum.
+                        </p>
+                        <button class="ctrl-btn" style="background: var(--sun-yellow);" onclick="fireConfetti()">
+                            🎉 RAYAKAN DENGAN CONFETTI!
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- WEB FOOTER -->
+        <footer class="web-footer">
+            <div>🎂 DIBUAT KHUSUS UNTUK ULANG TAHUN KE-20 • BESTIE EDITION</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span>🎈 BALON DIPECAHKAN: <strong id="popCount" style="color: #fef08a;">0</strong></span>
+                <a href="#top" class="nav-btn">↑ KE ATAS</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const cdDisc = document.getElementById('cdDisc');
+        const playBtn = document.getElementById('playBtn');
+        const songStatus = document.getElementById('songStatus');
+        const playerGroup = document.getElementById('playerGroup');
+        let isPlaying = false;
+        let candlesLit = true;
+        let poppedBalloons = 0;
+
+        /* 1. GENERATOR BALON PIXEL MELAYANG & BISA DIPECAHKAN */
+        const balloonColors = ['#ff6b9d', '#a78bfa', '#38bdf8', '#facc15', '#fb7185', '#34d399'];
+        const balloonField = document.getElementById('balloonField');
+
+        function createPixelBalloon() {
+            const wrap = document.createElement('div');
+            wrap.className = 'pixel-balloon-wrap';
+            const leftPos = Math.random() * 94;
+            const duration = 11 + Math.random() * 9;
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+
+            wrap.style.left = leftPos + 'vw';
+            wrap.style.animationDuration = duration + 's';
+            wrap.style.setProperty('--b-color', color);
+            wrap.title = 'Klik untuk pecahkan balon!';
+
+            const balloon = document.createElement('div');
+            balloon.className = 'pixel-balloon';
+            wrap.appendChild(balloon);
+
+            wrap.onclick = (e) => {
+                playPopSound();
+                poppedBalloons++;
+                document.getElementById('popCount').innerText = poppedBalloons;
+                confetti({
+                    particleCount: 22,
+                    spread: 50,
+                    origin: {
+                        x: e.clientX / window.innerWidth,
+                        y: e.clientY / window.innerHeight
+                    },
+                    colors: [color, '#ffffff', '#fef08a']
+                });
+                wrap.remove();
+            };
+
+            balloonField.appendChild(wrap);
+            setTimeout(() => {
+                if (wrap.parentNode) wrap.remove();
+            }, duration * 1000);
+        }
+
+        // Munculkan balon awal & rutin
+        for (let i = 0; i < 6; i++) {
+            setTimeout(createPixelBalloon, i * 900);
+        }
+        setInterval(createPixelBalloon, 2400);
+
+        function spawnExtraBalloons() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createPixelBalloon, i * 180);
+            }
+        }
+
+        /* 2. TIUP LILIN KUE BOLU PIXEL */
+        function tiupLilin() {
+            const flames = [document.getElementById('flame1'), document.getElementById('flame2'), document.getElementById('flame3')];
+            const smokes = [document.getElementById('smoke1'), document.getElementById('smoke2'), document.getElementById('smoke3')];
+            const status = document.getElementById('cakeStatus');
+            const btn = document.getElementById('blowBtn');
+
+            if (candlesLit) {
+                flames.forEach(f => f.classList.add('out'));
+                smokes.forEach(s => {
+                    s.classList.remove('rising');
+                    void s.offsetWidth;
+                    s.classList.add('rising');
+                });
+                status.innerText = 'Yeay! Lilin sudah ditiup, semoga semua doamu terkabul! 🎉✨';
+                btn.innerText = '🔥 NYALAKAN LILIN LAGI';
+                btn.style.background = '#fef08a';
+                btn.style.color = '#2e235c';
+                fireConfetti();
+                spawnExtraBalloons();
+            } else {
+                flames.forEach(f => f.classList.remove('out'));
+                status.innerText = 'Lilin menyala lagi! Make a wish & tiup kapan pun mau 🎂';
+                btn.innerText = '🌬️ TIUP LILIN SEKARANG!';
+                btn.style.background = '#ff85c0';
+                btn.style.color = '#fff';
+            }
+            candlesLit = !candlesLit;
+        }
+
+        /* 3. AUDIO & MODAL */
+        function mulaiCerita() {
+            document.getElementById('startModal').style.display = 'none';
+            toggleAudio();
+            fireConfetti();
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                cdDisc.classList.remove('spin');
+                playerGroup.classList.remove('playing');
+                playBtn.innerText = '▶ PLAY MUSIK';
+                songStatus.innerText = 'Lagu dijeda';
+            } else {
+                audio.play().catch(() => {});
+                cdDisc.classList.add('spin');
+                playerGroup.classList.add('playing');
+                playBtn.innerText = '⏸ PAUSE MUSIK';
+                songStatus.innerText = 'Sedang diputar...';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        /* 4. BABAK CERITA & STICKY NOTE */
+        function bukaBabak(id) {
+            document.getElementById(id).classList.add('unlocked');
+            fireConfetti();
+        }
+
+        function bukaSemuaBabak() {
+            ['seal1', 'seal2', 'seal3', 'seal4'].forEach((id, i) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('unlocked');
+                }, i * 150);
+            });
+            fireConfetti();
+        }
+
+        function toggleBisikan(id) {
+            document.getElementById(id).classList.toggle('show');
+        }
+
+        function fireConfetti() {
+            confetti({
+                particleCount: 85,
+                spread: 75,
+                origin: { y: 0.6 },
+                colors: ['#ff85c0', '#a78bfa', '#7ce8ff', '#fef08a']
+            });
+        }
+
+        const stickyNotes = [
+            { src: './foto1.jpg', wish: 'Jangan pernah ragu sama kemampuanmu sendiri ya! ✨', bg: '#fef08a' },
+            { src: './foto2.jpg', wish: 'Terima kasih sudah bertahan sampai sejauh ini 💖', bg: '#fbcfe8' },
+            { src: './foto3.jpg', wish: 'Selamat 20 tahun, bestie! Makin bersinar ke depannya 🥂', bg: '#bae6fd' }
+        ];
+        let stickyIdx = 0;
+        let isRipped = false;
+
+        function playPopSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(750, ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.09);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.09);
+            } catch (e) {}
+        }
+
+        function playRipSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const bufferSize = ctx.sampleRate * 0.2;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.07));
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800;
+                noise.connect(filter);
+                filter.connect(ctx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function handleStickyRip() {
+            const cover = document.getElementById('stickyCover');
+            const img = document.getElementById('stickyPhoto');
+            const text = document.getElementById('stickyText');
+            const counter = document.getElementById('stickyCounter');
+            const coverTitle = document.getElementById('coverTitle');
+
+            if (!isRipped) {
+                playRipSound();
+                img.src = stickyNotes[stickyIdx].src;
+                text.innerText = stickyNotes[stickyIdx].wish;
+                counter.innerText = `CATATAN ${stickyIdx + 1} / ${stickyNotes.length}`;
+                cover.classList.add('ripping');
+                fireConfetti();
+                isRipped = true;
+            } else {
+                stickyIdx = (stickyIdx + 1) % stickyNotes.length;
+                cover.style.transition = 'none';
+                cover.classList.remove('ripping');
+                cover.style.backgroundColor = stickyNotes[stickyIdx].bg;
+                coverTitle.innerText = `CATATAN KECIL #${stickyIdx + 1}`;
+                void cover.offsetWidth;
+                cover.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease';
+                
+                playRipSound();
+                img.src = stickyNotes[stickyIdx].src;
+                text.innerText = stickyNotes[stickyIdx].wish;
+                counter.innerText = `CATATAN ${stickyIdx + 1} / ${stickyNotes.length}`;
+                cover.classList.add('ripping');
+                fireConfetti();
+            }
+        }
+    </script>
+</body>
+</html>
