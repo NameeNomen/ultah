@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ultah Baby — Troli & Dimensi Bestie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-top: #fff1f6;
+            --bg-mid: #f3e8ff;
+            --bg-bot: #e0f2fe;
+            --ink: #2b2142;
+            --accent: #ff5d8f;
+            --accent-2: #7b61ff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --track-color: #3b2d63;
+        }
+
+        /* DIMENSI LAIN (AKTIF SAAT DIKLIK / SWITCH DIMENSI) */
+        body.alt-dimension {
+            --bg-top: #0b1021;
+            --bg-mid: #1a103c;
+            --bg-bot: #091e2c;
+            --ink: #f8fafc;
+            --accent: #00f5d4;
+            --accent-2: #ff4ecd;
+            --card-bg: rgba(19, 25, 51, 0.9);
+            --track-color: #00f5d4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.4s ease;
+        }
+
+        /* ================= TOP BAR ================= */
+        .hud-bar {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 780px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 40;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .dim-pill {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+        }
+
+        .top-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ui {
+            background: var(--accent);
+            color: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s;
+        }
+        body.alt-dimension .btn-ui {
+            color: #070913;
+        }
+        .btn-ui:active { transform: scale(0.96); }
+        .btn-ui.secondary {
+            background: var(--card-bg);
+            color: var(--ink);
+        }
+
+        /* ================= KARTU PEMBUKA "SELAMAT ULTAH BABY" ================= */
+        .intro-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 18, 44, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .baby-card {
+            background: #fffdf9;
+            color: #2b2142;
+            border: 3px solid #2b2142;
+            border-radius: 24px;
+            max-width: 390px;
+            width: 100%;
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 8px 8px 0 #ff5d8f;
+        }
+
+        /* ================= AREA JALAN MIRING & TROLI ================= */
+        .journey-stage {
+            position: relative;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 84px 16px 120px;
+            min-height: 1580px;
+        }
+
+        .hint-banner {
+            text-align: center;
+            background: var(--card-bg);
+            border: 2px dashed var(--accent-2);
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 12.5px;
+            margin-bottom: 24px;
+        }
+
+        /* Lintasan miring menurun dari kiri atas ke kanan bawah */
+        .sloping-track {
+            position: relative;
+            width: 100%;
+            height: 1220px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1.5px solid rgba(123, 97, 255, 0.25);
+            overflow: visible;
+        }
+
+        /* Garis rel miring visual */
+        .slope-rail {
+            position: absolute;
+            top: 70px;
+            left: 6%;
+            width: 88%;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--track-color) 0px,
+                var(--track-color) 18px,
+                transparent 18px,
+                transparent 26px
+            );
+            transform: rotate(24deg);
+            transform-origin: top left;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        /* Kata-kata di sepanjang perjalanan menurun */
+        .phrase-node {
+            position: absolute;
+            max-width: 250px;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            padding: 12px 15px;
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.14);
+            transition: transform 0.25s ease, opacity 0.35s ease;
+        }
+        .phrase-node .tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .phrase-node p {
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+        .phrase-node.dim-text p {
+            display: none;
+        }
+        .phrase-node:not(.dim-text) .alt-only {
+            display: none;
+        }
+
+        .node-1 { top: 65px; left: 4%; transform: rotate(-2deg); }
+        .node-2 { top: 290px; right: 4%; transform: rotate(2deg); }
+        .node-3 { top: 530px; left: 6%; transform: rotate(-1.5deg); }
+        .node-4 { top: 775px; right: 5%; transform: rotate(2deg); }
+        .node-5 { top: 1005px; left: 8%; transform: rotate(-1deg); }
+
+        /* ================= KARAKTER + TROLI ANIMASI ================= */
+        .trolley-unit {
+            position: absolute;
+            top: 28px;
+            left: 8%;
+            z-index: 25;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+            transition: transform 0.15s ease;
+        }
+        .trolley-unit:hover {
+            transform: scale(1.06) rotate(24deg);
+        }
+
+        .pusher-fig {
+            font-size: 32px;
+            line-height: 1;
+            transition: transform 0.35s ease, opacity 0.3s ease;
+        }
+        /* Saat sudah naik ke atas troli */
+        .trolley-unit.riding .pusher-fig {
+            transform: translate(34px, -24px) scale(0.92);
+        }
+
+        .cart-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .cart-basket {
+            width: 54px;
+            height: 30px;
+            background: var(--accent);
+            border: 2.5px solid var(--ink);
+            border-radius: 6px 6px 12px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: #fff;
+        }
+        .cart-wheels {
+            display: flex;
+            justify-content: space-between;
+            width: 42px;
+            margin-top: 2px;
+        }
+        .wheel {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--ink);
+            border: 2px solid #fff;
+            animation: spinWheel 0.5s linear infinite;
+        }
+        @keyframes spinWheel {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ================= PINTU BESTIE (TANTANGAN SEBELUM NEXT) ================= */
+        .bestie-door-zone {
+            margin-top: 26px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 3px solid var(--ink);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 7px 7px 0 var(--accent-2);
+        }
+
+        .door-visual {
+            width: 112px;
+            height: 142px;
+            margin: 12px auto 14px;
+            border-radius: 18px 18px 8px 8px;
+            border: 3px solid var(--ink);
+            background: linear-gradient(180deg, var(--accent-2), var(--accent));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.18);
+            transition: transform 0.4s ease, background 0.4s ease;
+        }
+        .door-visual.unlocked {
+            background: linear-gradient(180deg, #10b981, #059669);
+            transform: scale(1.04);
+        }
+
+        .challenge-box {
+            max-width: 420px;
+            margin: 0 auto;
+            background: rgba(123, 97, 255, 0.08);
+            border: 1.5px solid var(--accent-2);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .code-chips {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .chip-btn {
+            background: var(--card-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chip-btn.picked {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* ================= PANEL NEXT (TERBUKA SETELAH TANTANGAN SELESAI) ================= */
+        .next-reward {
+            display: none;
+            margin-top: 22px;
+            background: var(--card-bg);
+            border: 3px solid var(--ink);
+            border-radius: 22px;
+            padding: 22px;
+            text-align: center;
+            animation: popIn 0.4s ease;
+        }
+        .next-reward.show {
+            display: block;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .photo-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .photo-strip img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--ink);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="./lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- KARTU PEMBUKA "SELAMAT ULTAH BABY" -->
+    <div class="intro-screen" id="introModal">
+        <div class="baby-card">
+            <div style="font-size: 42px; margin-bottom: 8px;">🎂🛒✨</div>
+            <h1 style="font-size: 24px; color: #ff5d8f; margin-bottom: 8px;">
+                Selamat Ultah Baby!
+            </h1>
+            <p style="font-size: 13.5px; line-height: 1.6; color: #4a3b69; margin-bottom: 18px;">
+                Habis ini bakal ada animasi dorong troli lalu naik ke atas trolinya buat meluncur turun menyusuri kata-kata. Klik troli kapan aja buat pindah ke <strong>Dimensi Lain</strong>!
+            </p>
+            <button class="btn-ui" style="width: 100%; padding: 11px 16px; font-size: 14px;" onclick="startJourney()">
+                Mulai Jalan Trolinya →
+            </button>
+        </div>
+    </div>
+
+    <!-- TOP HUD BAR -->
+    <header class="hud-bar">
+        <div class="dim-pill" id="dimBadge">DIMENSI 1: PASTEL JOURNEY</div>
+        <div class="top-btns">
+            <button class="btn-ui secondary" onclick="toggleDimension()">🌀 Pindah Dimensi</button>
+            <button class="btn-ui secondary" onclick="togglePause()" id="pauseBtn">⏸ Jeda</button>
+            <button class="btn-ui" onclick="toggleSound()" id="soundBtn">♪ Lagu</button>
+        </div>
+    </header>
+
+    <!-- LINTASAN MIRING & TROLI -->
+    <main class="journey-stage">
+        <div class="hint-banner">
+            💡 <strong>Klik trolinya</strong> untuk masuk ke <strong>Dimensi Lain</strong> • Troli meluncur turun menyusuri kata-kata menuju <strong>Pintu Bestie</strong>.
+        </div>
+
+        <div class="sloping-track" id="trackArea">
+            <div class="slope-rail"></div>
+
+            <!-- ANIMASI DORONG TROLI LALU NAIK KE TROLI -->
+            <div class="trolley-unit" id="trolley" onclick="toggleDimension()" title="Klik buat masuk ke Dimensi Lain!">
+                <div class="pusher-fig" id="pusher">🏃‍♀️</div>
+                <div class="cart-body">
+                    <div class="cart-basket">🎈</div>
+                    <div class="cart-wheels">
+                        <div class="wheel"></div>
+                        <div class="wheel"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KATA-KATA DI SEPANJANG JALAN MENURUN -->
+            <div class="phrase-node node-1" id="p1">
+                <span class="tag">01 • START</span>
+                <p class="dim-text">Selamat ultah baby! Hari ini trolinya meluncur pelan bawa doa terbaik buat kamu.</p>
+                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Di balik jalur ini, semesta ikut ngerayain hari lahir kamu dengan cara yang beda.</p>
+            </div>
+
+            <div class="phrase-node node-2" id="p2">
+                <span class="tag">02 • STEP BY STEP</span>
+                <p class="dim-text">Nggak perlu buru-buru nyampe tujuan, nikmatin aja tiap belokan dan proses tumbuhmu.</p>
+                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Tiap jatuh bangun yang dulu terasa berat, sekarang jadi bukti kamu sekuat itu.</p>
+            </div>
+
+            <div class="phrase-node node-3" id="p3">
+                <span class="tag">03 • MIDWAY</span>
+                <p class="dim-text">Semoga di usia yang baru ini makin banyak kabar baik, tawa lepas, dan hati yang lega.</p>
+                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Semoga ruang kepalamu makin tenang dan hal-hal tulus makin sering datang.</p>
+            </div>
+
+            <div class="phrase-node node-4" id="p4">
+                <span class="tag">04 • ALMOST THERE</span>
+                <p class="dim-text">Dikit lagi sampai ke pintu bestie—siap-siap selesain tantangan kecil dulu ya!</p>
+                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Pintu di ujung sana cuma kebuka kalau kamu udah yakin sama langkah berikutnya.</p>
+            </div>
+
+            <div class="phrase-node node-5" id="p5">
+                <span class="tag">05 • APPROACH DOOR</span>
+                <p class="dim-text">Troli udah mendekati pintu bestie. Yuk buka kuncinya buat lanjut ke bagian berikutnya!</p>
+                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Mode dimensi siap ditukar balik kapan aja—yuk buka pintu bestie!</p>
+            </div>
+        </div>
+
+        <!-- PINTU BESTIE: HARUS MENYELESAIKAN TANTANGAN DULU UNTUK NEXT -->
+        <section class="bestie-door-zone" id="doorZone">
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent);">
+                CHECKPOINT • PINTU BESTIE
+            </div>
+            <h2 style="font-size: 23px; margin-top: 4px;">Sampai di Pintu Bestie!</h2>
+
+            <div class="door-visual" id="doorIcon">
+                <span style="font-size: 36px;" id="doorEmoji">🚪🔒</span>
+                <span style="font-family: 'Space Mono', monospace; font-size: 10px; margin-top: 4px;" id="doorStatus">TERKUNCI</span>
+            </div>
+
+            <div class="challenge-box" id="challengePanel">
+                <p style="font-size: 13px; font-weight: 600; margin-bottom: 6px;">
+                    Tantangan sebelum <strong>NEXT</strong>: pilih 3 kata kunci ultah bestie dengan urutan yang pas!
+                </p>
+                <p style="font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent-2);">
+                    Urutan: 1. HAPPY → 2. LEVEL → 3. 20
+                </p>
+
+                <div class="code-chips">
+                    <button class="chip-btn" onclick="pickStep('HAPPY', this)">HAPPY</button>
+                    <button class="chip-btn" onclick="pickStep('LEVEL', this)">LEVEL</button>
+                    <button class="chip-btn" onclick="pickStep('20', this)">20</button>
+                    <button class="chip-btn" onclick="pickStep('BYE', this)">BYE</button>
+                </div>
+
+                <div id="challengeFeedback" style="font-size: 12px; min-height: 18px; color: var(--accent);"></div>
+                <button class="btn-ui secondary" style="margin-top: 8px; font-size: 11px;" onclick="resetChallenge()">Reset Pilihan</button>
+            </div>
+
+            <!-- KONTEN NEXT SETELAH PINTU TERBUKA -->
+            <div class="next-reward" id="nextPanel">
+                <h3 style="font-size: 20px; color: var(--accent); margin-bottom: 6px;">
+                    Pintu Bestie Terbuka! 🎉
+                </h3>
+                <p style="font-size: 13.5px; line-height: 1.55;">
+                    Selamat ulang tahun sekali lagi, baby & bestie! Semoga makin bahagia, sehat, dan dikelilingi orang-orang baik.
+                </p>
+
+                <div class="photo-strip">
+                    <img src="./foto1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/240x320/ffcad4/2b2142?text=FOTO+1'">
+                    <img src="./foto2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/240x320/d8b4fe/2b2142?text=FOTO+2'">
+                    <img src="./foto3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/240x320/bae6fd/2b2142?text=FOTO+3'">
+                </div>
+
+                <button class="btn-ui" onclick="replayAll()">↻ Ulang dari Awal</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        let soundOn = false;
+        let isPaused = false;
+        let isAltDim = false;
+
+        /* 1. ANIMASI DORONG TROLI -> NAIK TROLI -> MELUNCUR MENURUN */
+        const trolley = document.getElementById('trolley');
+        const pusher = document.getElementById('pusher');
+        const trackArea = document.getElementById('trackArea');
+
+        let progress = 0; // 0 sampai 1 sepanjang jalur miring
+        let animId = null;
+        let boarded = false;
+
+        function startJourney() {
+            document.getElementById('introModal').style.display = 'none';
+            if (!soundOn) toggleSound();
+
+            // Tahap awal: orang mendorong troli sebentar lalu lompat naik ke atas troli
+            pusher.style.transform = 'translateX(14px)';
+            setTimeout(() => {
+                trolley.classList.add('riding');
+                boarded = true;
+                runTrolleyLoop();
+            }, 650);
+        }
+
+        function runTrolleyLoop() {
+            cancelAnimationFrame(animId);
+            function step() {
+                if (!isPaused && boarded && progress < 1) {
+                    progress += 0.0014;
+                    if (progress > 1) progress = 1;
+                    updateTrolleyPos(progress);
+                }
+                animId = requestAnimationFrame(step);
+            }
+            animId = requestAnimationFrame(step);
+        }
+
+        function updateTrolleyPos(p) {
+            const trackW = trackArea.clientWidth;
+            const trackH = trackArea.clientHeight - 140;
+
+            // Gerak miring menurun dari kiri atas ke kanan bawah
+            const x = trackW * (0.06 + p * 0.74);
+            const y = 32 + p * trackH;
+            trolley.style.left = x + 'px';
+            trolley.style.top = y + 'px';
+            trolley.style.transform = 'rotate(24deg)';
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            document.getElementById('pauseBtn').innerText = isPaused ? '▶ Lanjut' : '⏸ Jeda';
+        }
+
+        /* 2. KLIK TROLI / TOMBOL -> PINDAH KE DIMENSI LAIN */
+        function toggleDimension() {
+            isAltDim = !isAltDim;
+            document.body.classList.toggle('alt-dimension', isAltDim);
+            document.querySelectorAll('.phrase-node').forEach(node => {
+                node.classList.toggle('dim-text', isAltDim);
+            });
+            document.getElementById('dimBadge').innerText = isAltDim
+                ? 'DIMENSI 2: NEON MIDNIGHT'
+                : 'DIMENSI 1: PASTEL JOURNEY';
+        }
+
+        /* 3. TANTANGAN DI PINTU BESTIE SEBELUM NEXT */
+        const targetSeq = ['HAPPY', 'LEVEL', '20'];
+        let pickedSeq = [];
+
+        function pickStep(word, btn) {
+            if (pickedSeq.includes(word)) return;
+            pickedSeq.push(word);
+            btn.classList.add('picked');
+
+            const fb = document.getElementById('challengeFeedback');
+            const expectedSoFar = targetSeq.slice(0, pickedSeq.length);
+            const isMatch = pickedSeq.every((v, idx) => v === expectedSoFar[idx]);
+
+            if (!isMatch) {
+                fb.innerText = 'Urutannya belum pas! Coba reset lalu pilih HAPPY → LEVEL → 20.';
+                return;
+            }
+
+            if (pickedSeq.length === targetSeq.length) {
+                fb.innerText = 'Kunci terbuka!';
+                document.getElementById('doorIcon').classList.add('unlocked');
+                document.getElementById('doorEmoji').innerText = '🚪🔓';
+                document.getElementById('doorStatus').innerText = 'TERBUKA';
+                document.getElementById('challengePanel').style.display = 'none';
+                document.getElementById('nextPanel').classList.add('show');
+                confetti({ particleCount: 90, spread: 75, origin: { y: 0.7 } });
+            } else {
+                fb.innerText = `Terpilih: ${pickedSeq.join(' → ')}`;
+            }
+        }
+
+        function resetChallenge() {
+            pickedSeq = [];
+            document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('picked'));
+            document.getElementById('challengeFeedback').innerText = '';
+        }
+
+        function replayAll() {
+            progress = 0;
+            updateTrolleyPos(0);
+            resetChallenge();
+            document.getElementById('doorIcon').classList.remove('unlocked');
+            document.getElementById('doorEmoji').innerText = '🚪🔒';
+            document.getElementById('doorStatus').innerText = 'TERKUNCI';
+            document.getElementById('challengePanel').style.display = 'block';
+            document.getElementById('nextPanel').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* 4. AUDIO */
+        function toggleSound() {
+            const btn = document.getElementById('soundBtn');
+            if (soundOn) {
+                audio.pause();
+                btn.innerText = '♪ Lagu';
+            } else {
+                audio.play().catch(() => {});
+                btn.innerText = '⏸ Lagu';
+            }
+            soundOn = !soundOn;
+        }
+    </script>
+</body>
+</html>
