@@ -1,649 +1,829 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Ultah Baby — Troli & Dimensi Bestie</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <style>
-        :root {
-            --bg-top: #fff1f6;
-            --bg-mid: #f3e8ff;
-            --bg-bot: #e0f2fe;
-            --ink: #2b2142;
-            --accent: #ff5d8f;
-            --accent-2: #7b61ff;
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --track-color: #3b2d63;
-        }
+-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kartu Ultah bestiee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&display=swap">
+<style>
+/* Layout: satu panggung vertikal setinggi layar. Dunia SVG 400 x 2300 digulir mengikuti troli.
+   Nuansa scrapbook biru, pink, putih: kertas berpetak, kupu-kupu, hortensia, awan.
+   Tiga dimensi hanya mengganti token warna. Penutup berupa halaman scrapbook berisi polaroid. */
+:root {
+  --sky-a: #bfdcff;
+  --sky-b: #f6faff;
+  --ink: #2d3f78;
+  --track: #8ea8ea;
+  --rail: #ffffff;
+  --accent: #ff8fbd;
+  --page: #dcebff;
+  --cart: #ffffff;
+  --cart-line: #7f9be0;
+  --skin: #ffe0c8;
+  --hair: #6a4a5e;
+  --display: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  --body: 'Quicksand', 'Trebuchet MS', system-ui, sans-serif;
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  overflow: hidden;
+  transition: background .5s;
+}
+.stage {
+  position: relative;
+  height: 100%;
+  width: min(100%, 520px);
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+@media (min-width: 700px) {
+  .stage { height: calc(100% - 32px); margin-block: 16px; border-radius: 28px; box-shadow: 0 24px 60px rgba(60, 90, 160, .28); }
+}
+.paper, .finale {
+  background-image:
+    linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px),
+    linear-gradient(180deg, var(--sky-a), var(--sky-b));
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+}
+.paper { position: absolute; inset: 0; z-index: -1; }
+#world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-        /* DIMENSI LAIN (AKTIF SAAT DIKLIK / SWITCH DIMENSI) */
-        body.alt-dimension {
-            --bg-top: #0b1021;
-            --bg-mid: #1a103c;
-            --bg-bot: #091e2c;
-            --ink: #f8fafc;
-            --accent: #00f5d4;
-            --accent-2: #ff4ecd;
-            --card-bg: rgba(19, 25, 51, 0.9);
-            --track-color: #00f5d4;
-        }
+.dim { display: none; }
+[data-dim="0"] .dim0, [data-dim="1"] .dim1, [data-dim="2"] .dim2 { display: inline; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+.track-base { fill: none; stroke: var(--track); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+[data-dim="2"] .track-base { stroke-opacity: .8; }
+.track-rail { fill: none; stroke: var(--rail); stroke-width: 4; stroke-dasharray: 12 10; }
+.track-shine { fill: none; stroke: #fff; stroke-opacity: .7; stroke-width: 2.5; stroke-linecap: round; transform: translate(-3px, -3px); }
+.crack { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .2s; }
+.crack.on { opacity: 1; }
+.crack-under { fill: none; stroke: var(--ink); stroke-opacity: .35; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .2s; }
+.crack-under.on { opacity: 1; }
 
-        body {
-            font-family: 'Fredoka', sans-serif;
-            background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
-            color: var(--ink);
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background 0.5s ease, color 0.4s ease;
-        }
+.door-frame { fill: #fff; stroke: var(--accent); stroke-width: 3; }
+.pane { fill: rgba(255,255,255,.38); stroke: #fff; stroke-width: 2; }
+.shine { fill: #fff; opacity: .45; }
+.dcrack { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dcrack-under { fill: none; stroke: var(--ink); stroke-opacity: .35; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.shard { fill: rgba(255,255,255,.55); stroke: #fff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; }
+#door.shake { animation: shake .3s; }
+@keyframes shake { 20% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 80% { transform: translateX(-2px); } }
 
-        /* ================= TOP BAR ================= */
-        .hud-bar {
-            position: fixed;
-            top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 24px);
-            max-width: 780px;
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            padding: 8px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            z-index: 40;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-        }
+#cart { pointer-events: none; }
+.cart-body { fill: var(--cart); stroke: var(--cart-line); stroke-width: 3; stroke-linejoin: round; }
+.cart-line { fill: none; stroke: var(--cart-line); stroke-width: 2; stroke-linecap: round; }
+.cart-handle { fill: none; stroke: var(--cart-line); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.wheel { fill: #6f86c9; }
+.spoke { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.shirt { stroke: var(--accent); stroke-width: 12; stroke-linecap: round; }
+.limb { stroke: var(--skin); stroke-width: 5; stroke-linecap: round; }
+.pants { stroke: #7f9be0; stroke-width: 6; stroke-linecap: round; }
+.speed { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0; }
 
-        .dim-pill {
-            font-family: 'Space Mono', monospace;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            border: 1.5px solid var(--accent);
-        }
+.flap { animation: flap .55s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes flap { to { transform: scaleX(.4); } }
 
-        .top-btns {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+.bin { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.on .bin { opacity: 1; animation: balIn .6s cubic-bezier(.2,1.4,.4,1) backwards; }
+.bob { animation: balbob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center top; }
+.bal { stroke: rgba(45,63,120,.22); stroke-width: 1.5; }
+.bstring { fill: none; stroke: var(--ink); stroke-opacity: .4; stroke-width: 1.4; stroke-linecap: round; }
+.bl { font: 700 24px var(--display); fill: var(--ink); text-anchor: middle; }
+@keyframes balIn { from { transform: translateY(70px) scale(.2); opacity: 0; } }
+@keyframes balbob { 50% { transform: translateY(-6px) rotate(3deg); } }
+.pk-label { font: 700 24px var(--display); fill: var(--ink); text-anchor: middle; }
+.pk-tap { cursor: pointer; }
+.flame { fill: #fff1a8; stroke: #ffc861; stroke-width: 1; transform-box: fill-box; transform-origin: center bottom; animation: flick .35s ease-in-out infinite alternate; transition: opacity .3s; }
+.out .flame { opacity: 0; animation: none; }
+@keyframes flick { to { transform: scaleY(1.2) scaleX(.85); } }
+.smoke { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.out .smoke { animation: smoke 1.4s ease-out; }
+@keyframes smoke { 0% { opacity: .9; transform: translateY(0) scale(.6); } 100% { opacity: 0; transform: translateY(-34px) scale(1.6); } }
+.lid { transition: transform .5s cubic-bezier(.3,1.6,.5,1); transform-box: fill-box; transform-origin: left bottom; }
+.open .lid { transform: translate(-10px, -26px) rotate(-28deg); }
+.giftbox { animation: hop 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.open .giftbox { animation: none; }
+@keyframes hop { 50% { transform: translateY(-4px) scaleY(1.04); } }
+.fw { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.on .fw { animation: fwb 1.7s ease-out infinite; }
+@keyframes fwb { 0% { transform: scale(.1); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.fwray { stroke-width: 3; stroke-linecap: round; }
 
-        .btn-ui {
-            background: var(--accent);
-            color: #fff;
-            border: 2px solid var(--ink);
-            border-radius: 999px;
-            padding: 5px 12px;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.12s;
-        }
-        body.alt-dimension .btn-ui {
-            color: #070913;
-        }
-        .btn-ui:active { transform: scale(0.96); }
-        .btn-ui.secondary {
-            background: var(--card-bg);
-            color: var(--ink);
-        }
+.portal { cursor: pointer; outline: none; }
+.portal .hit { fill: transparent; }
+.portal .core { fill: var(--accent); opacity: .3; animation: pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.portal .ring { fill: none; stroke: var(--accent); stroke-width: 5; animation: pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.portal .ring2 { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 7 7; animation: spin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+.portal .tag { font: 700 20px var(--display); fill: var(--ink); text-anchor: middle; animation: bob 1.2s ease-in-out infinite; }
+.portal:focus-visible .ring { stroke: var(--ink); stroke-width: 7; }
+.portal.used { opacity: .25; pointer-events: none; }
+.portal.used .core, .portal.used .ring, .portal.used .ring2, .portal.used .tag { animation: none; }
+@keyframes pulse { 50% { transform: scale(1.14); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-5px); } }
 
-        /* ================= KARTU PEMBUKA "SELAMAT ULTAH BABY" ================= */
-        .intro-screen {
-            position: fixed;
-            inset: 0;
-            background: rgba(25, 18, 44, 0.78);
-            backdrop-filter: blur(6px);
-            z-index: 60;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-        }
+.title { position: absolute; z-index: 5; top: 6%; left: 0; right: 0; text-align: center; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); transition: opacity .6s, transform .6s; }
+.title.gone { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+.kicker { margin: 0; font: 700 26px var(--display); color: var(--accent); }
+h1, h2 { font-family: var(--display); font-weight: 700; margin: 0; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(34px, 9.5vw, 46px); text-shadow: 0 2px 0 rgba(255,255,255,.8); }
+h1 span { display: block; font-size: 1.45em; color: var(--accent); }
+.cap { position: absolute; z-index: 5; top: 7%; left: 0; right: 0; display: flex; justify-content: center; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.cap p { margin: 0; max-width: 20ch; text-align: center; text-wrap: balance; font: 700 clamp(26px, 7.4vw, 34px)/1.1 var(--display); padding: 10px 22px 12px; border-radius: 24px; background: rgba(255,255,255,.8); box-shadow: 0 6px 18px rgba(80,110,190,.18); opacity: 0; }
+.hint, .toast { position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-weight: 700; border-radius: 999px; white-space: nowrap; }
+.hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); padding: 12px 22px; animation: bob 1.2s ease-in-out infinite; }
+.toast { top: 14px; padding: 8px 16px; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.spark { position: absolute; z-index: 9; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; }
 
-        .baby-card {
-            background: #fffdf9;
-            color: #2b2142;
-            border: 3px solid #2b2142;
-            border-radius: 24px;
-            max-width: 390px;
-            width: 100%;
-            padding: 26px 22px;
-            text-align: center;
-            box-shadow: 8px 8px 0 #ff5d8f;
-        }
+.warp { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+.confetti { position: absolute; inset: 0; z-index: 22; width: 100%; height: 100%; pointer-events: none; }
 
-        /* ================= AREA JALAN MIRING & TROLI ================= */
-        .journey-stage {
-            position: relative;
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 84px 16px 120px;
-            min-height: 1580px;
-        }
+.finale { position: absolute; inset: 0; z-index: 20; overflow-y: auto; overflow-x: hidden; }
+.page { position: relative; max-width: 440px; margin-inline: auto; padding-block: 36px 40px; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; justify-items: center; }
+.page h2 { font-size: clamp(36px, 10vw, 50px); text-align: center; text-shadow: 0 2px 0 rgba(255,255,255,.8); }
+.page h2 span { display: block; font-size: 1.35em; color: var(--accent); }
+.board { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding-block: 8px; }
+.polaroid { position: relative; margin: 0; padding: 8px 8px 8px; background: #fff; box-shadow: 0 8px 20px rgba(70,100,180,.22); transform: rotate(var(--r)); min-width: 0; }
+.polaroid:nth-child(even) { margin-top: 22px; }
+.polaroid::before { content: ""; position: absolute; top: -9px; left: 50%; width: 58px; height: 18px; margin-left: -29px; background: rgba(255,160,200,.72); transform: rotate(-4deg); }
+.polaroid:nth-child(3n+2)::before { background: rgba(150,190,255,.75); transform: rotate(5deg); }
+.ph { aspect-ratio: 1 / 1; overflow: hidden; background: #dfeaff; }
+.ph svg, .ph img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.ph.empty { display: grid; place-items: center; background: linear-gradient(160deg, #ffe3ef, #dfeaff); }
+.soon { display: grid; justify-items: center; gap: 6px; padding: 12px; border: 2px dashed rgba(45,63,120,.35); border-radius: 6px; margin: 12px; align-self: stretch; align-content: center; }
+.soon svg { width: 34px; height: 34px; }
+.soon span { font: 700 22px/1.1 var(--display); color: var(--ink); text-align: center; }
+.polaroid:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); margin-top: 0; }
+.polaroid figcaption { font: 700 22px/1.2 var(--display); text-align: center; padding-top: 6px; color: var(--ink); }
+.deco { position: absolute; pointer-events: none; }
+.note { position: relative; width: 100%; box-sizing: border-box; padding: 20px 18px 18px; background: #fff; background-image: repeating-linear-gradient(transparent 0 27px, rgba(130,170,240,.35) 27px 28px); box-shadow: 0 8px 20px rgba(70,100,180,.2); transform: rotate(-1deg); font: 700 24px/28px var(--display); text-align: center; text-wrap: pretty; }
+.note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: rgba(255,160,200,.72); transform: rotate(3deg); }
+.page button { min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 700 17px var(--body); cursor: pointer; }
+.page button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.finale.in .polaroid { animation: drop .7s var(--d) backwards cubic-bezier(.2,1.3,.4,1); }
+.finale.in .note, .finale.in h2 { animation: fadeup .8s .1s backwards; }
+@keyframes drop { from { transform: translateY(-70px) rotate(calc(var(--r) * 4)) scale(.8); opacity: 0; } }
+@keyframes fadeup { from { transform: translateY(16px); opacity: 0; } }
 
-        .hint-banner {
-            text-align: center;
-            background: var(--card-bg);
-            border: 2px dashed var(--accent-2);
-            border-radius: 16px;
-            padding: 10px 14px;
-            font-size: 12.5px;
-            margin-bottom: 24px;
-        }
+@media (prefers-reduced-motion: reduce) {
+  .portal .core, .portal .ring, .portal .ring2, .portal .tag, .hint, .flap, #door.shake, .finale.in .polaroid, .finale.in .note, .finale.in h2, .on .bin, .bob, .flame, .giftbox, .on .fw { animation: none; }
+  .on .fw { opacity: .8; }
+}
+</style>
 
-        /* Lintasan miring menurun dari kiri atas ke kanan bawah */
-        .sloping-track {
-            position: relative;
-            width: 100%;
-            height: 1220px;
-            border-radius: 28px;
-            background: rgba(255, 255, 255, 0.25);
-            border: 1.5px solid rgba(123, 97, 255, 0.25);
-            overflow: visible;
-        }
+<main id="stage" class="stage" data-mode="push">
+  <div class="paper"></div>
 
-        /* Garis rel miring visual */
-        .slope-rail {
-            position: absolute;
-            top: 70px;
-            left: 6%;
-            width: 88%;
-            height: 6px;
-            background: repeating-linear-gradient(
-                90deg,
-                var(--track-color) 0px,
-                var(--track-color) 18px,
-                transparent 18px,
-                transparent 26px
-            );
-            transform: rotate(24deg);
-            transform-origin: top left;
-            opacity: 0.45;
-            pointer-events: none;
-        }
+  <svg id="world" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#ffd3e6"/>
+      </linearGradient>
+      <clipPath id="paneClip"><rect x="30" y="1772" width="68" height="106"/></clipPath>
+      <symbol id="butterfly" viewBox="-20 -14 40 28" overflow="visible">
+        <ellipse cx="-9" cy="-4" rx="9" ry="6.5" transform="rotate(-25 -9 -4)" fill="currentColor"/>
+        <ellipse cx="9" cy="-4" rx="9" ry="6.5" transform="rotate(25 9 -4)" fill="currentColor"/>
+        <ellipse cx="-6" cy="6" rx="6" ry="4.5" transform="rotate(20 -6 6)" fill="currentColor" opacity=".8"/>
+        <ellipse cx="6" cy="6" rx="6" ry="4.5" transform="rotate(-20 6 6)" fill="currentColor" opacity=".8"/>
+        <circle cx="-9" cy="-4" r="2" fill="#fff" opacity=".8"/>
+        <circle cx="9" cy="-4" r="2" fill="#fff" opacity=".8"/>
+        <rect x="-1" y="-8" width="2" height="17" rx="1" fill="#fff"/>
+      </symbol>
+    </defs>
+    <g transform="translate(0 200)">
+      <g class="dim dim0" id="sc0"></g>
+      <g class="dim dim1" id="sc1"></g>
+      <g class="dim dim2" id="sc2"></g>
 
-        /* Kata-kata di sepanjang perjalanan menurun */
-        .phrase-node {
-            position: absolute;
-            max-width: 250px;
-            background: var(--card-bg);
-            backdrop-filter: blur(8px);
-            border: 2px solid var(--ink);
-            border-radius: 18px;
-            padding: 12px 15px;
-            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.14);
-            transition: transform 0.25s ease, opacity 0.35s ease;
-        }
-        .phrase-node .tag {
-            font-family: 'Space Mono', monospace;
-            font-size: 10px;
-            color: var(--accent);
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .phrase-node p {
-            font-size: 13.5px;
-            line-height: 1.45;
-        }
-        .phrase-node.dim-text p {
-            display: none;
-        }
-        .phrase-node:not(.dim-text) .alt-only {
-            display: none;
-        }
+      <path id="track" class="track-base" d="M -60 130 L 130 130 C 250 130 350 160 330 260 C 310 360 90 330 70 450 C 50 570 330 540 330 680 C 330 820 80 790 70 940 C 60 1090 330 1060 330 1210 C 330 1360 90 1330 80 1480 C 70 1630 300 1600 290 1740 C 280 1880 230 1880 170 1880 L 135 1880"/>
+      <path class="track-shine dim dim2" d="M -60 130 L 130 130 C 250 130 350 160 330 260 C 310 360 90 330 70 450 C 50 570 330 540 330 680 C 330 820 80 790 70 940 C 60 1090 330 1060 330 1210 C 330 1360 90 1330 80 1480 C 70 1630 300 1600 290 1740 C 280 1880 230 1880 170 1880 L 135 1880"/>
+      <path class="track-rail" d="M -60 130 L 130 130 C 250 130 350 160 330 260 C 310 360 90 330 70 450 C 50 570 330 540 330 680 C 330 820 80 790 70 940 C 60 1090 330 1060 330 1210 C 330 1360 90 1330 80 1480 C 70 1630 300 1600 290 1740 C 280 1880 230 1880 170 1880 L 135 1880"/>
+      <g class="dim dim2" id="cracks"></g>
 
-        .node-1 { top: 65px; left: 4%; transform: rotate(-2deg); }
-        .node-2 { top: 290px; right: 4%; transform: rotate(2deg); }
-        .node-3 { top: 530px; left: 6%; transform: rotate(-1.5deg); }
-        .node-4 { top: 775px; right: 5%; transform: rotate(2deg); }
-        .node-5 { top: 1005px; left: 8%; transform: rotate(-1deg); }
+      <g id="pockets"></g>
 
-        /* ================= KARAKTER + TROLI ANIMASI ================= */
-        .trolley-unit {
-            position: absolute;
-            top: 28px;
-            left: 8%;
-            z-index: 25;
-            cursor: pointer;
-            display: flex;
-            align-items: flex-end;
-            gap: 2px;
-            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
-            transition: transform 0.15s ease;
-        }
-        .trolley-unit:hover {
-            transform: scale(1.06) rotate(24deg);
-        }
+      <g id="door">
+        <rect class="door-frame" x="22" y="1764" width="84" height="122" rx="10"/>
+        <rect x="30" y="1772" width="68" height="106" fill="url(#glow)"/>
+        <g id="paneG">
+          <rect class="pane" x="30" y="1772" width="68" height="106"/>
+          <polygon class="shine" points="36,1772 52,1772 34,1816 30,1816 30,1790"/>
+          <polygon class="shine" points="60,1772 66,1772 36,1840 30,1840 30,1834" opacity=".3"/>
+          <g id="doorCracks" clip-path="url(#paneClip)"></g>
+        </g>
+        <g id="shards"></g>
+      </g>
 
-        .pusher-fig {
-            font-size: 32px;
-            line-height: 1;
-            transition: transform 0.35s ease, opacity 0.3s ease;
-        }
-        /* Saat sudah naik ke atas troli */
-        .trolley-unit.riding .pusher-fig {
-            transform: translate(34px, -24px) scale(0.92);
-        }
+      <g id="portals"></g>
 
-        .cart-body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .cart-basket {
-            width: 54px;
-            height: 30px;
-            background: var(--accent);
-            border: 2.5px solid var(--ink);
-            border-radius: 6px 6px 12px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            color: #fff;
-        }
-        .cart-wheels {
-            display: flex;
-            justify-content: space-between;
-            width: 42px;
-            margin-top: 2px;
-        }
-        .wheel {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--ink);
-            border: 2px solid #fff;
-            animation: spinWheel 0.5s linear infinite;
-        }
-        @keyframes spinWheel {
-            100% { transform: rotate(360deg); }
-        }
+      <g id="cart">
+        <g id="inner">
+          <g id="speedlines">
+            <line class="speed" x1="-62" y1="-52" x2="-94" y2="-52"/>
+            <line class="speed" x1="-58" y1="-36" x2="-100" y2="-36"/>
+            <line class="speed" x1="-52" y1="-20" x2="-88" y2="-20"/>
+          </g>
+          <g id="person">
+            <g id="legs">
+              <line id="legL" class="pants" x1="0" y1="-32" x2="0" y2="0"/>
+              <line id="legR" class="pants" x1="0" y1="-32" x2="0" y2="0"/>
+            </g>
+            <line class="shirt" x1="0" y1="-32" x2="3" y2="-58"/>
+            <line id="armB" class="limb" x1="3" y1="-58" x2="22" y2="-61"/>
+            <g transform="translate(5 -74)">
+              <circle r="10" fill="var(--skin)"/>
+              <path d="M-10 -1 A10 10 0 0 1 10 -1 Q0 -7 -10 -1Z" fill="var(--hair)"/>
+              <polygon points="-8,-6 8,-6 0,-27" fill="#fff" stroke="#7f9be0" stroke-width="1.5" stroke-linejoin="round"/>
+              <line x1="-4.5" y1="-12" x2="4.5" y2="-12" stroke="#ff8fbd" stroke-width="2"/>
+              <circle cx="0" cy="-28" r="3.2" fill="#ff8fbd"/>
+              <circle cx="1" cy="1" r="1.5" fill="#2d3f78"/>
+              <circle cx="6.5" cy="1" r="1.5" fill="#2d3f78"/>
+              <circle cx="-1" cy="4" r="2" fill="#ff8fbd" opacity=".45"/>
+              <path d="M1 5 Q4 8.5 7.5 5" fill="none" stroke="#2d3f78" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <line id="armA" class="limb" x1="3" y1="-58" x2="24" y2="-64"/>
+          </g>
+          <path class="cart-handle" d="M-27 -50 L-40 -66 L-52 -66"/>
+          <line class="cart-line" x1="-14" y1="-18" x2="-14" y2="-14"/>
+          <line class="cart-line" x1="16" y1="-18" x2="16" y2="-14"/>
+          <path class="cart-body" d="M-30 -52 L32 -52 L24 -18 L-22 -18 Z"/>
+          <line class="cart-line" x1="-14" y1="-52" x2="-12" y2="-18"/>
+          <line class="cart-line" x1="1" y1="-52" x2="1" y2="-18"/>
+          <line class="cart-line" x1="16" y1="-52" x2="14" y2="-18"/>
+          <line class="cart-line" x1="-27" y1="-35" x2="28" y2="-35"/>
+          <line class="cart-handle" x1="-32" y1="-52" x2="35" y2="-52"/>
+          <circle class="wheel" cx="-14" cy="-8" r="7"/>
+          <circle class="wheel" cx="16" cy="-8" r="7"/>
+          <g id="spokeA"><line class="spoke" x1="-14" y1="-13" x2="-14" y2="-3"/><line class="spoke" x1="-19" y1="-8" x2="-9" y2="-8"/></g>
+          <g id="spokeB"><line class="spoke" x1="16" y1="-13" x2="16" y2="-3"/><line class="spoke" x1="11" y1="-8" x2="21" y2="-8"/></g>
+        </g>
+      </g>
+    </g>
+  </svg>
 
-        /* ================= PINTU BESTIE (TANTANGAN SEBELUM NEXT) ================= */
-        .bestie-door-zone {
-            margin-top: 26px;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 3px solid var(--ink);
-            border-radius: 24px;
-            padding: 24px 20px;
-            text-align: center;
-            box-shadow: 7px 7px 0 var(--accent-2);
-        }
+  <header id="title" class="title">
+    <p class="kicker">untuk bestie</p>
+    <h1>Selamat Ulang Tahun,<span data-name>bestiee!</span></h1>
+  </header>
 
-        .door-visual {
-            width: 112px;
-            height: 142px;
-            margin: 12px auto 14px;
-            border-radius: 18px 18px 8px 8px;
-            border: 3px solid var(--ink);
-            background: linear-gradient(180deg, var(--accent-2), var(--accent));
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.18);
-            transition: transform 0.4s ease, background 0.4s ease;
-        }
-        .door-visual.unlocked {
-            background: linear-gradient(180deg, #10b981, #059669);
-            transform: scale(1.04);
-        }
+  <div class="cap" aria-live="polite"><p id="capText"></p></div>
+  <div id="hint" class="hint" hidden>Ketuk portalnya!</div>
+  <div id="toast" class="toast" role="status"></div>
 
-        .challenge-box {
-            max-width: 420px;
-            margin: 0 auto;
-            background: rgba(123, 97, 255, 0.08);
-            border: 1.5px solid var(--accent-2);
-            border-radius: 16px;
-            padding: 16px;
-        }
+  <div id="warp" class="warp" hidden></div>
+  <canvas id="confetti" class="confetti" hidden></canvas>
 
-        .code-chips {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin: 12px 0;
-            flex-wrap: wrap;
-        }
-
-        .chip-btn {
-            background: var(--card-bg);
-            color: var(--ink);
-            border: 2px solid var(--ink);
-            border-radius: 10px;
-            padding: 7px 12px;
-            font-family: 'Space Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .chip-btn.picked {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        /* ================= PANEL NEXT (TERBUKA SETELAH TANTANGAN SELESAI) ================= */
-        .next-reward {
-            display: none;
-            margin-top: 22px;
-            background: var(--card-bg);
-            border: 3px solid var(--ink);
-            border-radius: 22px;
-            padding: 22px;
-            text-align: center;
-            animation: popIn 0.4s ease;
-        }
-        .next-reward.show {
-            display: block;
-        }
-        @keyframes popIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .photo-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin: 14px 0;
-        }
-        .photo-strip img {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 2px solid var(--ink);
-        }
-    </style>
-</head>
-<body>
-
-    <audio id="bgMusic" loop>
-        <source src="./lagu.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- KARTU PEMBUKA "SELAMAT ULTAH BABY" -->
-    <div class="intro-screen" id="introModal">
-        <div class="baby-card">
-            <div style="font-size: 42px; margin-bottom: 8px;">🎂🛒✨</div>
-            <h1 style="font-size: 24px; color: #ff5d8f; margin-bottom: 8px;">
-                Selamat Ultah Baby!
-            </h1>
-            <p style="font-size: 13.5px; line-height: 1.6; color: #4a3b69; margin-bottom: 18px;">
-                Habis ini bakal ada animasi dorong troli lalu naik ke atas trolinya buat meluncur turun menyusuri kata-kata. Klik troli kapan aja buat pindah ke <strong>Dimensi Lain</strong>!
-            </p>
-            <button class="btn-ui" style="width: 100%; padding: 11px 16px; font-size: 14px;" onclick="startJourney()">
-                Mulai Jalan Trolinya →
-            </button>
-        </div>
+  <section id="finale" class="finale" hidden>
+    <div class="page">
+      <svg class="deco" style="top:14px;right:10px;width:46px;height:32px;color:#ff9ec7" viewBox="-20 -14 40 28"><use class="flap" href="#butterfly" x="-20" y="-14" width="40" height="28"/></svg>
+      <svg class="deco" style="top:200px;left:2px;width:38px;height:27px;color:#7fb0ff" viewBox="-20 -14 40 28"><use class="flap" href="#butterfly" x="-20" y="-14" width="40" height="28"/></svg>
+      <h2>Selamat ulang tahun,<span data-name>bestiee!</span></h2>
+      <div id="board" class="board"></div>
+      <p class="note">Terima kasih sudah jadi bestie sepanjang jalan, termasuk di bagian yang menurun. Semoga tahun ini jalannya lebih mulus, ketawanya lebih sering, dan selalu ada yang mau dorong trolinya.</p>
+      <button id="again" type="button">Naik troli lagi</button>
     </div>
+  </section>
+</main>
 
-    <!-- TOP HUD BAR -->
-    <header class="hud-bar">
-        <div class="dim-pill" id="dimBadge">DIMENSI 1: PASTEL JOURNEY</div>
-        <div class="top-btns">
-            <button class="btn-ui secondary" onclick="toggleDimension()">🌀 Pindah Dimensi</button>
-            <button class="btn-ui secondary" onclick="togglePause()" id="pauseBtn">⏸ Jeda</button>
-            <button class="btn-ui" onclick="toggleSound()" id="soundBtn">♪ Lagu</button>
-        </div>
-    </header>
+<script>
+(function () {
+  var NAME = 'bestiee!';
+  /* Foto kolase: isi dengan foto sendiri, maksimal 3, misalnya
+     [{ src: 'data:image/jpeg;base64,...', cap: 'Bandung 2024' }, ...]
+     Slot yang kosong menampilkan tulisan 'foto kenangan'. */
+  var PHOTOS = [];
 
-    <!-- LINTASAN MIRING & TROLI -->
-    <main class="journey-stage">
-        <div class="hint-banner">
-            💡 <strong>Klik trolinya</strong> untuk masuk ke <strong>Dimensi Lain</strong> • Troli meluncur turun menyusuri kata-kata menuju <strong>Pintu Bestie</strong>.
-        </div>
+  var OY = 200, WW = 400, WH = 2300, START = 190, TAPS = 5;
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), svg = $('world'), track = $('track'), cart = $('cart'), inner = $('inner');
+  var root = document.documentElement;
 
-        <div class="sloping-track" id="trackArea">
-            <div class="slope-rail"></div>
+  document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = NAME; });
 
-            <!-- ANIMASI DORONG TROLI LALU NAIK KE TROLI -->
-            <div class="trolley-unit" id="trolley" onclick="toggleDimension()" title="Klik buat masuk ke Dimensi Lain!">
-                <div class="pusher-fig" id="pusher">🏃‍♀️</div>
-                <div class="cart-body">
-                    <div class="cart-basket">🎈</div>
-                    <div class="cart-wheels">
-                        <div class="wheel"></div>
-                        <div class="wheel"></div>
-                    </div>
-                </div>
-            </div>
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function ease(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
 
-            <!-- KATA-KATA DI SEPANJANG JALAN MENURUN -->
-            <div class="phrase-node node-1" id="p1">
-                <span class="tag">01 • START</span>
-                <p class="dim-text">Selamat ultah baby! Hari ini trolinya meluncur pelan bawa doa terbaik buat kamu.</p>
-                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Di balik jalur ini, semesta ikut ngerayain hari lahir kamu dengan cara yang beda.</p>
-            </div>
+  /* ---------- Dimensi ---------- */
+  var DIMS = [
+    { name: 'Langit Pagi', v: { '--sky-a': '#bfdcff', '--sky-b': '#f6faff', '--ink': '#2d3f78', '--track': '#8ea8ea', '--rail': '#ffffff', '--accent': '#ff8fbd', '--page': '#dcebff' } },
+    { name: 'Senja Pink', v: { '--sky-a': '#ffc7df', '--sky-b': '#e3ecff', '--ink': '#5a3a78', '--track': '#f08fb9', '--rail': '#ffffff', '--accent': '#6aa6ff', '--page': '#ffe3ef' } },
+    { name: 'Dimensi Kaca', v: { '--sky-a': '#d9ecff', '--sky-b': '#ffffff', '--ink': '#2f5287', '--track': '#a8cdf2', '--rail': '#ffffff', '--accent': '#ffa3c8', '--page': '#eef6ff' } }
+  ];
+  function applyDim(i) {
+    root.setAttribute('data-dim', i);
+    var v = DIMS[i].v;
+    for (var k in v) root.style.setProperty(k, v[k]);
+  }
+  applyDim(0);
 
-            <div class="phrase-node node-2" id="p2">
-                <span class="tag">02 • STEP BY STEP</span>
-                <p class="dim-text">Nggak perlu buru-buru nyampe tujuan, nikmatin aja tiap belokan dan proses tumbuhmu.</p>
-                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Tiap jatuh bangun yang dulu terasa berat, sekarang jadi bukti kamu sekuat itu.</p>
-            </div>
+  var toastT;
+  function toast(text) {
+    var t = $('toast');
+    t.textContent = text; t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
 
-            <div class="phrase-node node-3" id="p3">
-                <span class="tag">03 • MIDWAY</span>
-                <p class="dim-text">Semoga di usia yang baru ini makin banyak kabar baik, tawa lepas, dan hati yang lega.</p>
-                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Semoga ruang kepalamu makin tenang dan hal-hal tulus makin sering datang.</p>
-            </div>
+  /* ---------- Pemandangan tiap dimensi ---------- */
+  var PINK = ['#ff9ec7', '#ffc2dc', '#ff8fbd'], BLUE = ['#7fb0ff', '#a9ccff', '#6a95f0'];
+  function pick(R, arr) { return arr[Math.floor(R() * arr.length)]; }
+  function cloud(p, x, y, s, fill, o) {
+    var g = el('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')', opacity: o }, p);
+    el('ellipse', { rx: 34, ry: 12, fill: fill }, g);
+    el('circle', { cx: -12, cy: -8, r: 12, fill: fill }, g);
+    el('circle', { cx: 8, cy: -12, r: 15, fill: fill }, g);
+  }
+  function sparkle(p, x, y, s, c, o) {
+    el('path', { d: 'M0 -10 Q1.5 -1.5 10 0 Q1.5 1.5 0 10 Q-1.5 1.5 -10 0 Q-1.5 -1.5 0 -10Z', transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')', fill: c, opacity: o }, p);
+  }
+  function heart(p, x, y, s, c, o) {
+    el('path', { d: 'M0 6 C-12 -2 -7 -12 0 -5 C7 -12 12 -2 0 6Z', transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')', fill: c, opacity: o }, p);
+  }
+  function bfly(p, x, y, s, color, rot, R) {
+    var g = el('g', { transform: 'translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')', style: 'color:' + color }, p);
+    var u = el('use', { href: '#butterfly', x: -20, y: -14, width: 40, height: 28, class: 'flap' }, g);
+    u.style.animationDelay = (-R() * .5).toFixed(2) + 's';
+  }
+  function hydrangea(p, x, y, s, cols, R) {
+    var g = el('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')', opacity: .9 }, p);
+    for (var i = 0; i < 9; i++) {
+      var a = R() * 6.28, d = R() * 11;
+      el('circle', { cx: Math.cos(a) * d, cy: Math.sin(a) * d, r: 3.4 + R() * 1.6, fill: pick(R, cols) }, g);
+    }
+  }
+  (function scenery() {
+    var R = rng(11), i;
+    var g0 = $('sc0'), g1 = $('sc1'), g2 = $('sc2');
+    var Y = function () { return R() * 2100; }, X = function () { return R() * 400; };
+    /* Langit Pagi */
+    for (i = 0; i < 6; i++) el('circle', { cx: X(), cy: Y(), r: 30 + R() * 40, fill: '#fff', opacity: .22 }, g0);
+    for (i = 0; i < 16; i++) cloud(g0, X(), Y(), .6 + R() * .9, '#fff', .6 + R() * .35);
+    for (i = 0; i < 8; i++) bfly(g0, X(), Y(), .8 + R() * .5, pick(R, i % 2 ? PINK : BLUE), -20 + R() * 40, R);
+    for (i = 0; i < 10; i++) hydrangea(g0, X(), Y(), .8 + R() * .7, BLUE.concat(['#fff']), R);
+    for (i = 0; i < 14; i++) sparkle(g0, X(), Y(), .4 + R() * .6, '#fff', .8);
+    for (i = 0; i < 6; i++) heart(g0, X(), Y(), .7 + R() * .6, pick(R, PINK), .8);
+    /* Senja Pink */
+    for (i = 0; i < 6; i++) el('circle', { cx: X(), cy: Y(), r: 30 + R() * 40, fill: '#fff', opacity: .28 }, g1);
+    for (i = 0; i < 14; i++) cloud(g1, X(), Y(), .6 + R() * .9, '#ffe6f1', .75);
+    for (i = 0; i < 12; i++) heart(g1, X(), Y(), .8 + R() * .9, pick(R, PINK.concat(['#fff'])), .85);
+    for (i = 0; i < 9; i++) bfly(g1, X(), Y(), .8 + R() * .5, pick(R, i % 2 ? PINK : BLUE), -20 + R() * 40, R);
+    for (i = 0; i < 16; i++) sparkle(g1, X(), Y(), .4 + R() * .7, '#fff', .9);
+    /* Dimensi Kaca */
+    for (i = 0; i < 16; i++) {
+      var g = el('g', { transform: 'translate(' + X() + ' ' + Y() + ') rotate(' + (R() * 60 - 30) + ') scale(' + (.7 + R() * .9) + ')' }, g2);
+      el('polygon', { points: '0,-22 9,0 0,22 -9,0', fill: 'rgba(190,220,255,.35)', stroke: '#fff', 'stroke-width': 1.5 }, g);
+      el('line', { x1: 0, y1: -22, x2: 0, y2: 22, stroke: '#fff', 'stroke-opacity': .6 }, g);
+    }
+    for (i = 0; i < 18; i++) {
+      var r = 5 + R() * 14;
+      el('circle', { cx: X(), cy: Y(), r: r, fill: 'rgba(255,255,255,.28)', stroke: '#fff', 'stroke-width': 1.5 }, g2);
+    }
+    for (i = 0; i < 18; i++) sparkle(g2, X(), Y(), .4 + R() * .8, '#fff', .95);
+    for (i = 0; i < 6; i++) bfly(g2, X(), Y(), .8 + R() * .4, i % 2 ? '#b8d6ff' : '#ffc2dc', -20 + R() * 40, R);
+  })();
 
-            <div class="phrase-node node-4" id="p4">
-                <span class="tag">04 • ALMOST THERE</span>
-                <p class="dim-text">Dikit lagi sampai ke pintu bestie—siap-siap selesain tantangan kecil dulu ya!</p>
-                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Pintu di ujung sana cuma kebuka kalau kamu udah yakin sama langkah berikutnya.</p>
-            </div>
+  /* ---------- Lintasan, portal, retakan ---------- */
+  var L = track.getTotalLength();
+  var portals = [{ f: .33, dim: 1 }, { f: .66, dim: 2 }];
+  portals.forEach(function (p) {
+    p.s = START + (L - START) * p.f;
+    var pt = track.getPointAtLength(p.s);
+    var g = el('g', { class: 'portal', transform: 'translate(' + pt.x + ' ' + pt.y + ')', tabindex: 0, role: 'button', 'aria-label': 'Portal ke ' + DIMS[p.dim].name }, $('portals'));
+    el('circle', { class: 'hit', r: 48 }, g);
+    el('ellipse', { class: 'core', rx: 20, ry: 30 }, g);
+    el('ellipse', { class: 'ring', rx: 22, ry: 32 }, g);
+    el('ellipse', { class: 'ring2', rx: 30, ry: 42 }, g);
+    el('text', { class: 'tag', y: -52 }, g).textContent = 'ketuk!';
+    p.g = g;
+    g.addEventListener('click', function (e) { usePortal(p, e.clientX, e.clientY); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var b = g.getBoundingClientRect();
+        usePortal(p, b.left + b.width / 2, b.top + b.height / 2);
+      }
+    });
+  });
 
-            <div class="phrase-node node-5" id="p5">
-                <span class="tag">05 • APPROACH DOOR</span>
-                <p class="dim-text">Troli udah mendekati pintu bestie. Yuk buka kuncinya buat lanjut ke bagian berikutnya!</p>
-                <p class="alt-only"><strong>[DIMENSI LAIN]</strong> Mode dimensi siap ditukar balik kapan aja—yuk buka pintu bestie!</p>
-            </div>
-        </div>
-
-        <!-- PINTU BESTIE: HARUS MENYELESAIKAN TANTANGAN DULU UNTUK NEXT -->
-        <section class="bestie-door-zone" id="doorZone">
-            <div style="font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent);">
-                CHECKPOINT • PINTU BESTIE
-            </div>
-            <h2 style="font-size: 23px; margin-top: 4px;">Sampai di Pintu Bestie!</h2>
-
-            <div class="door-visual" id="doorIcon">
-                <span style="font-size: 36px;" id="doorEmoji">🚪🔒</span>
-                <span style="font-family: 'Space Mono', monospace; font-size: 10px; margin-top: 4px;" id="doorStatus">TERKUNCI</span>
-            </div>
-
-            <div class="challenge-box" id="challengePanel">
-                <p style="font-size: 13px; font-weight: 600; margin-bottom: 6px;">
-                    Tantangan sebelum <strong>NEXT</strong>: pilih 3 kata kunci ultah bestie dengan urutan yang pas!
-                </p>
-                <p style="font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent-2);">
-                    Urutan: 1. HAPPY → 2. LEVEL → 3. 20
-                </p>
-
-                <div class="code-chips">
-                    <button class="chip-btn" onclick="pickStep('HAPPY', this)">HAPPY</button>
-                    <button class="chip-btn" onclick="pickStep('LEVEL', this)">LEVEL</button>
-                    <button class="chip-btn" onclick="pickStep('20', this)">20</button>
-                    <button class="chip-btn" onclick="pickStep('BYE', this)">BYE</button>
-                </div>
-
-                <div id="challengeFeedback" style="font-size: 12px; min-height: 18px; color: var(--accent);"></div>
-                <button class="btn-ui secondary" style="margin-top: 8px; font-size: 11px;" onclick="resetChallenge()">Reset Pilihan</button>
-            </div>
-
-            <!-- KONTEN NEXT SETELAH PINTU TERBUKA -->
-            <div class="next-reward" id="nextPanel">
-                <h3 style="font-size: 20px; color: var(--accent); margin-bottom: 6px;">
-                    Pintu Bestie Terbuka! 🎉
-                </h3>
-                <p style="font-size: 13.5px; line-height: 1.55;">
-                    Selamat ulang tahun sekali lagi, baby & bestie! Semoga makin bahagia, sehat, dan dikelilingi orang-orang baik.
-                </p>
-
-                <div class="photo-strip">
-                    <img src="./foto1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/240x320/ffcad4/2b2142?text=FOTO+1'">
-                    <img src="./foto2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/240x320/d8b4fe/2b2142?text=FOTO+2'">
-                    <img src="./foto3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/240x320/bae6fd/2b2142?text=FOTO+3'">
-                </div>
-
-                <button class="btn-ui" onclick="replayAll()">↻ Ulang dari Awal</button>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        const audio = document.getElementById('bgMusic');
-        let soundOn = false;
-        let isPaused = false;
-        let isAltDim = false;
-
-        /* 1. ANIMASI DORONG TROLI -> NAIK TROLI -> MELUNCUR MENURUN */
-        const trolley = document.getElementById('trolley');
-        const pusher = document.getElementById('pusher');
-        const trackArea = document.getElementById('trackArea');
-
-        let progress = 0; // 0 sampai 1 sepanjang jalur miring
-        let animId = null;
-        let boarded = false;
-
-        function startJourney() {
-            document.getElementById('introModal').style.display = 'none';
-            if (!soundOn) toggleSound();
-
-            // Tahap awal: orang mendorong troli sebentar lalu lompat naik ke atas troli
-            pusher.style.transform = 'translateX(14px)';
-            setTimeout(() => {
-                trolley.classList.add('riding');
-                boarded = true;
-                runTrolleyLoop();
-            }, 650);
+  var trackCracks = [];
+  (function () {
+    var R = rng(5), cg = $('cracks');
+    for (var s0 = portals[1].s + 90; s0 < L - 130; s0 += 75) {
+      var pt = track.getPointAtLength(s0), g = el('g', {}, cg), d = '';
+      for (var b = 0; b < 3; b++) {
+        var a = R() * 6.28, x = pt.x, y = pt.y, dd = 'M' + x.toFixed(1) + ' ' + y.toFixed(1);
+        for (var k = 0; k < 4; k++) {
+          a += R() * 1.1 - .55; var len = 7 + R() * 8;
+          x += Math.cos(a) * len; y += Math.sin(a) * len;
+          dd += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
         }
+        d += dd + ' ';
+      }
+      var u = el('path', { class: 'crack-under', d: d }, g), c = el('path', { class: 'crack', d: d }, g);
+      trackCracks.push({ s: s0, nodes: [u, c] });
+    }
+  })();
 
-        function runTrolleyLoop() {
-            cancelAnimationFrame(animId);
-            function step() {
-                if (!isPaused && boarded && progress < 1) {
-                    progress += 0.0014;
-                    if (progress > 1) progress = 1;
-                    updateTrolleyPos(progress);
-                }
-                animId = requestAnimationFrame(step);
-            }
-            animId = requestAnimationFrame(step);
+  /* ---------- Kejutan di sela tikungan ---------- */
+  var POCKETS = [
+    { x: 215, y: 450, kind: 'word', text: 'HAPPY' },
+    { x: 180, y: 680, kind: 'word', text: 'BIRTH' },
+    { x: 215, y: 940, kind: 'word', text: 'DAY', heart: true },
+    { x: 180, y: 1210, kind: 'cake' },
+    { x: 215, y: 1480, kind: 'gift' },
+    { x: 180, y: 1745, kind: 'fireworks' }
+  ];
+  var BALCOL = ['#ffb3d1', '#bcd6ff', '#ffffff', '#ffd1e3', '#9ec2ff'];
+  var EDGE = 'rgba(45,63,120,.25)';
+
+  function burst(parent, x, y, n) {
+    if (reduce) return;
+    var cols = ['#ff8fbd', '#ffc2dc', '#7fb0ff', '#bcd6ff', '#ffffff'];
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var o = el('g', { transform: 'translate(' + x + ' ' + y + ')' }, parent);
+        var h = el('path', { d: 'M0 6 C-12 -2 -7 -12 0 -5 C7 -12 12 -2 0 6Z', fill: cols[i % cols.length] }, o);
+        var ang = -Math.PI / 2 + (Math.random() - .5) * 2.4, d = 40 + Math.random() * 60;
+        h.animate([
+          { transform: 'translate(0px,0px) scale(.3) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + Math.cos(ang) * d + 'px,' + (Math.sin(ang) * d - 20) + 'px) scale(1.1) rotate(' + (Math.random() * 80 - 40) + 'deg)', opacity: 0 }
+        ], { duration: 1100 + Math.random() * 500, easing: 'ease-out', fill: 'forwards' }).finished.then(function () { o.remove(); });
+      })(i);
+    }
+  }
+
+  (function buildPockets() {
+    var R = rng(77), host = $('pockets');
+    POCKETS.forEach(function (pk) {
+      var g = el('g', { class: 'pk' }, host);
+      pk.g = g;
+      if (pk.kind === 'word') {
+        var items = pk.text.split('');
+        if (pk.heart) items.push('<3');
+        var n = items.length, gap = 38, x0 = pk.x - (n - 1) * gap / 2;
+        items.forEach(function (ch, i) {
+          var pos = el('g', { transform: 'translate(' + (x0 + i * gap) + ' ' + (pk.y + Math.sin(i * 1.4) * 9) + ')' }, g);
+          var inn = el('g', { class: 'bin' }, pos); inn.style.animationDelay = (i * .13).toFixed(2) + 's';
+          var bob = el('g', { class: 'bob' }, inn); bob.style.animationDelay = (-R() * 2).toFixed(2) + 's';
+          el('path', { class: 'bstring', d: 'M0 22 q-5 12 2 24 q-5 10 0 20' }, bob);
+          var col = BALCOL[i % BALCOL.length];
+          if (ch === '<3') {
+            el('path', { class: 'bal', d: 'M0 22 C-26 4 -18 -22 0 -10 C18 -22 26 4 0 22Z', fill: '#ff8fbd' }, bob);
+          } else {
+            el('ellipse', { class: 'bal', rx: 17, ry: 21, fill: col }, bob);
+            el('path', { d: 'M-3 21 L3 21 L0 26Z', fill: col }, bob);
+            el('text', { class: 'bl', y: 8 }, bob).textContent = ch;
+          }
+          el('ellipse', { cx: -7, cy: -9, rx: 3.5, ry: 6, fill: '#fff', opacity: .55, transform: 'rotate(-25 -7 -9)' }, bob);
+        });
+      } else if (pk.kind === 'cake') {
+        var c = el('g', { class: 'pk-tap', transform: 'translate(' + pk.x + ' ' + pk.y + ')' }, g);
+        el('rect', { x: -50, y: -62, width: 100, height: 108, fill: 'transparent' }, c);
+        el('ellipse', { cx: 0, cy: 36, rx: 48, ry: 7, fill: '#fff', opacity: .9 }, c);
+        el('rect', { x: -32, y: 10, width: 64, height: 24, rx: 6, fill: '#bcd6ff', stroke: EDGE, 'stroke-width': 1.5 }, c);
+        el('rect', { x: -22, y: -8, width: 44, height: 20, rx: 6, fill: '#ffd1e3', stroke: EDGE, 'stroke-width': 1.5 }, c);
+        el('path', { d: 'M-22 -2 Q-18 6 -14 -2 Q-10 8 -6 -2 Q-2 6 2 -2 Q6 8 10 -2 Q14 6 18 -2 L22 -2 L22 -8 L-22 -8Z', fill: '#fff' }, c);
+        [-12, 0, 12].forEach(function (cx, i) {
+          el('rect', { x: cx - 2, y: -22, width: 4, height: 14, rx: 1, fill: i % 2 ? '#9ec2ff' : '#ff9ec7' }, c);
+          el('path', { class: 'flame', d: 'M' + cx + ' -34 C' + (cx - 4) + ' -30 ' + (cx - 3) + ' -25 ' + cx + ' -25 C' + (cx + 3) + ' -25 ' + (cx + 4) + ' -30 ' + cx + ' -34Z' }, c);
+          el('circle', { class: 'smoke', cx: cx, cy: -30, r: 4 }, c);
+        });
+        el('text', { class: 'pk-label', y: -48 }, c).textContent = 'make a wish!';
+        pk.pass = function () {
+          if (pk.fired) return; pk.fired = true;
+          g.classList.add('out'); burst(g, pk.x, pk.y - 30, 8);
+        };
+        c.addEventListener('pointerdown', function () { pk.pass(); });
+      } else if (pk.kind === 'gift') {
+        var gt = el('g', { class: 'pk-tap', transform: 'translate(' + pk.x + ' ' + pk.y + ')' }, g);
+        el('rect', { x: -40, y: -50, width: 80, height: 92, fill: 'transparent' }, gt);
+        var box = el('g', { class: 'giftbox' }, gt);
+        el('rect', { x: -22, y: 0, width: 44, height: 34, rx: 3, fill: '#ffb3d1', stroke: EDGE, 'stroke-width': 1.5 }, box);
+        el('rect', { x: -4, y: 0, width: 8, height: 34, fill: '#fff' }, box);
+        var lid = el('g', { class: 'lid' }, box);
+        el('rect', { x: -27, y: -12, width: 54, height: 14, rx: 3, fill: '#ff9ec7', stroke: EDGE, 'stroke-width': 1.5 }, lid);
+        el('rect', { x: -4, y: -12, width: 8, height: 14, fill: '#fff' }, lid);
+        el('ellipse', { cx: -8, cy: -18, rx: 9, ry: 6, fill: 'none', stroke: '#fff', 'stroke-width': 3, transform: 'rotate(-20 -8 -18)' }, lid);
+        el('ellipse', { cx: 8, cy: -18, rx: 9, ry: 6, fill: 'none', stroke: '#fff', 'stroke-width': 3, transform: 'rotate(20 8 -18)' }, lid);
+        el('text', { class: 'pk-label', y: -38 }, gt).textContent = 'kado buat kamu';
+        pk.pass = function () {
+          if (pk.fired) return; pk.fired = true;
+          g.classList.add('open'); burst(g, pk.x, pk.y - 14, 14);
+        };
+        gt.addEventListener('pointerdown', function () { pk.pass(); });
+      } else if (pk.kind === 'fireworks') {
+        [[pk.x + 10, pk.y - 60, '#ff8fbd'], [pk.x + 55, pk.y - 5, '#6a95f0'], [pk.x - 30, pk.y + 25, '#b89cff']].forEach(function (sp, i) {
+          var f = el('g', { transform: 'translate(' + sp[0] + ' ' + sp[1] + ')' }, g);
+          var inn = el('g', { class: 'fw' }, f); inn.style.animationDelay = (i * .55).toFixed(2) + 's';
+          for (var k = 0; k < 12; k++) {
+            var a = k * Math.PI / 6;
+            el('line', { class: 'fwray', x1: Math.cos(a) * 8, y1: Math.sin(a) * 8, x2: Math.cos(a) * 30, y2: Math.sin(a) * 30, stroke: k % 2 ? sp[2] : '#ffa3c8' }, inn);
+          }
+          el('circle', { r: 4, fill: sp[2] }, inn);
+        });
+      }
+    });
+  })();
+
+  function pocketTick(cy) {
+    POCKETS.forEach(function (pk) {
+      if (!pk.on && cy >= pk.y - 260) { pk.on = true; pk.g.classList.add('on'); }
+      if (pk.on && pk.pass && !pk.fired && cy >= pk.y - 20) pk.pass();
+    });
+  }
+
+  function usePortal(p, cx, cy) {
+    if (p.used) return;
+    p.used = true;
+    p.g.classList.add('used');
+    var r = stage.getBoundingClientRect();
+    toast(DIMS[p.dim].name);
+    warp('linear-gradient(180deg,' + DIMS[p.dim].v['--sky-a'] + ',' + DIMS[p.dim].v['--sky-b'] + ')', cx - r.left, cy - r.top, function () { applyDim(p.dim); });
+  }
+
+  function warp(bg, x, y, mid, done) {
+    var w = $('warp');
+    var rad = Math.hypot(stage.clientWidth, stage.clientHeight) * 1.05;
+    w.style.background = bg; w.style.opacity = 1; w.hidden = false;
+    w.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)' }],
+      { duration: reduce ? 1 : 650, easing: 'ease-in', fill: 'forwards' }).finished.then(function () {
+      if (mid) mid();
+      return w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 400, fill: 'forwards' }).finished;
+    }).then(function () {
+      w.getAnimations().forEach(function (a) { a.cancel(); });
+      w.hidden = true;
+      if (done) done();
+    });
+  }
+
+  /* ---------- Teks perjalanan ---------- */
+  var CAPS = [
+    [0, 'Naik dulu, bestie. Perjalanannya baru mulai.'],
+    [.08, 'Tahun ini ada naik turunnya.'],
+    [.18, 'Kadang pelan, kadang ngebut.'],
+    [.28, 'Tapi kamu tetap jalan terus.'],
+    [.40, 'Ada tikungan yang bikin kaget.'],
+    [.50, 'Ada hari yang bikin ketawa sampai lupa waktu.'],
+    [.58, 'Ada juga hari yang berat, dan kamu tetap sampai.'],
+    [.72, 'Dan trolinya selalu ada yang dorong.'],
+    [.84, 'Tinggal satu pintu lagi.']
+  ];
+  var capText = $('capText'), capIdx = -1, capBusy = 0;
+  function showCap(text) {
+    var id = ++capBusy;
+    var out = capText.textContent ? capText.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 200, fill: 'forwards' }).finished : Promise.resolve();
+    out.then(function () {
+      if (id !== capBusy) return;
+      capText.getAnimations().forEach(function (a) { a.cancel(); });
+      capText.textContent = text;
+      capText.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: reduce ? 1 : 350, fill: 'forwards' });
+    });
+  }
+
+  /* ---------- Orang dan troli ---------- */
+  var legL = $('legL'), legR = $('legR'), legs = $('legs'), person = $('person');
+  var armA = $('armA'), armB = $('armB'), spokeA = $('spokeA'), spokeB = $('spokeB'), speedlines = $('speedlines');
+
+  var mode = 'push', mt = 0, t = 0, s = 130, v = 20, walk = 0, camY = 0, ang = 0, dirS = 1, dirSign = 1, boardU = 0, vh = 800;
+  var doorReady = false, taps = 0, flooded = false;
+  function setMode(m) { mode = m; mt = 0; stage.setAttribute('data-mode', m); }
+  function setArms(k, wave) {
+    armA.setAttribute('x2', lerp(24, -8, k)); armA.setAttribute('y2', lerp(-64, -83, k) + wave);
+    armB.setAttribute('x2', lerp(22, 15, k)); armB.setAttribute('y2', lerp(-61, -83, k) - wave);
+  }
+
+  function resize() { vh = WW * stage.clientHeight / stage.clientWidth; }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+  window.addEventListener('resize', resize);
+  resize();
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; mt += dt;
+
+    if (mode === 'push') {
+      walk += dt * 9; s += 24 * dt;
+      var sw = Math.sin(walk) * 9;
+      legL.setAttribute('x2', sw); legL.setAttribute('y2', -Math.max(0, Math.sin(walk)) * 4);
+      legR.setAttribute('x2', -sw); legR.setAttribute('y2', -Math.max(0, -Math.sin(walk)) * 4);
+      person.setAttribute('transform', 'translate(-74 ' + (-Math.abs(Math.sin(walk)) * 1.4) + ')');
+      setArms(0, 0);
+      if (s >= START) { s = START; setMode('board'); $('title').classList.add('gone'); }
+    } else if (mode === 'board') {
+      boardU = clamp(mt / .9, 0, 1);
+      var e = ease(boardU);
+      person.setAttribute('transform', 'translate(' + (-74 + 74 * e) + ' ' + (-30 * Math.sin(Math.PI * boardU)) + ')');
+      legs.style.display = boardU > .55 ? 'none' : '';
+      setArms(clamp(boardU * 2, 0, 1), 0);
+      if (boardU >= 1) { setMode('ride'); capIdx = 0; showCap(CAPS[0][1]); }
+    } else if (mode === 'ride') {
+      v = Math.min(v + 45 * dt, 190);
+      var mult = 1, cy0 = track.getPointAtLength(s).y;
+      portals.forEach(function (p) { if (!p.used && Math.abs(s - p.s) < 110) mult = .4; });
+      POCKETS.forEach(function (pk) { if (Math.abs(cy0 - pk.y) < 140) mult = Math.min(mult, .75); });
+      var brake = 18 + (L - s) * 1.5;
+      s += Math.min(v * mult, brake) * dt;
+      var q = (s - START) / (L - START);
+      while (capIdx + 1 < CAPS.length && q >= CAPS[capIdx + 1][0]) { capIdx++; showCap(CAPS[capIdx][1]); }
+      $('hint').hidden = !portals.some(function (p) { return !p.used && Math.abs(s - p.s) < 260; });
+      setArms(1, Math.sin(t * 9) * 3);
+      if (s >= L - .5) { s = L; v = 0; setMode('door'); $('hint').hidden = true; showCap('Pintunya dari kaca. Ketuk pelan-pelan, rapuh lho.'); }
+    } else if (mode === 'door') {
+      setArms(1, Math.sin(t * 5) * 2);
+      if (mt > .9 && !doorReady) { doorReady = true; var h = $('hint'); h.textContent = 'Ketuk pintunya, ' + TAPS + ' kali'; h.hidden = false; }
+    } else if (mode === 'open') {
+      setArms(1, Math.sin(t * 12) * 5);
+      if (mt > 1.4 && !flooded) {
+        flooded = true;
+        var db = $('door').getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        warp('#ffffff', db.left - sr.left + db.width / 2, db.top - sr.top + db.height / 2, showFinale);
+      }
+    }
+
+    /* pose troli */
+    var p = track.getPointAtLength(s);
+    var p0 = track.getPointAtLength(Math.max(0, s - 3)), p1 = track.getPointAtLength(Math.min(L, s + 3));
+    var dx = p1.x - p0.x, dy = p1.y - p0.y;
+    if (Math.abs(dx) > .6) dirSign = dx > 0 ? 1 : -1;
+    dirS += (dirSign - dirS) * Math.min(1, dt * 8);
+    var a = clamp(Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI, -55, 55);
+    if (mode === 'push' || mode === 'board') a = 0;
+    ang += (a - ang) * Math.min(1, dt * 10);
+    cart.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+    inner.setAttribute('transform', 'scale(' + dirS + ' 1) rotate(' + ang + ') translate(0 -7)');
+    spokeA.setAttribute('transform', 'rotate(' + (s * 4) + ' -14 -8)');
+    spokeB.setAttribute('transform', 'rotate(' + (s * 4) + ' 16 -8)');
+    var sl = clamp((v - 80) / 100, 0, 1);
+    if (mode !== 'push' && mode !== 'board') pocketTick(p.y);
+    speedlines.querySelectorAll('line').forEach(function (ln) { ln.style.opacity = sl * .6; });
+
+    /* jalur kaca retak saat dilewati */
+    trackCracks.forEach(function (c) {
+      if (!c.on && s >= c.s) { c.on = true; c.nodes.forEach(function (n) { n.classList.add('on'); }); }
+    });
+
+    /* kamera */
+    var target = clamp(p.y + OY - vh * .42, 0, WH - vh);
+    camY += (target - camY) * Math.min(1, dt * 4);
+    svg.setAttribute('viewBox', '0 ' + camY.toFixed(2) + ' ' + WW + ' ' + vh.toFixed(2));
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- Pintu kaca ---------- */
+  var branches = [];
+  (function () {
+    var R = rng(33), cg = $('doorCracks'), cx = 64, cy = 1825;
+    var perLevel = [2, 2, 3, 3, 4];
+    perLevel.forEach(function (n, lv) {
+      for (var b = 0; b < n; b++) {
+        var a = R() * 6.28, x = cx, y = cy, d = 'M' + x + ' ' + y;
+        for (var k = 0; k < 6; k++) {
+          a += R() * 1.0 - .5; var len = 8 + R() * 8;
+          x += Math.cos(a) * len; y += Math.sin(a) * len;
+          d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
         }
+        var u = el('path', { class: 'dcrack-under', d: d }, cg), c = el('path', { class: 'dcrack', d: d }, cg);
+        var len2 = c.getTotalLength();
+        [u, c].forEach(function (n2) { n2.style.strokeDasharray = len2; n2.style.strokeDashoffset = len2; n2.style.transition = 'stroke-dashoffset .3s'; });
+        branches.push({ lv: lv, nodes: [u, c] });
+      }
+    });
+  })();
 
-        function updateTrolleyPos(p) {
-            const trackW = trackArea.clientWidth;
-            const trackH = trackArea.clientHeight - 140;
+  var TAP_CAPS = ['Retak sedikit...', 'Eh, makin retak.', 'Pelan-pelan, rapuh lho.', 'Satu ketukan lagi.'];
+  stage.addEventListener('pointerdown', function (e) {
+    if (mode !== 'door' || !doorReady) return;
+    var r = stage.getBoundingClientRect();
+    sparks(e.clientX - r.left, e.clientY - r.top, 6, ['#fff', '#ffc2dc', '#a9ccff']);
+    var lv = taps++;
+    branches.forEach(function (b) { if (b.lv === lv) b.nodes.forEach(function (n) { n.style.strokeDashoffset = 0; }); });
+    var d = $('door'); d.classList.remove('shake'); void d.getBoundingClientRect(); d.classList.add('shake');
+    if (taps >= TAPS) { shatter(); return; }
+    $('hint').textContent = 'Ketuk lagi, ' + (TAPS - taps) + ' kali lagi';
+    showCap(TAP_CAPS[taps - 1]);
+  });
 
-            // Gerak miring menurun dari kiri atas ke kanan bawah
-            const x = trackW * (0.06 + p * 0.74);
-            const y = 32 + p * trackH;
-            trolley.style.left = x + 'px';
-            trolley.style.top = y + 'px';
-            trolley.style.transform = 'rotate(24deg)';
-        }
+  function shatter() {
+    setMode('open');
+    $('hint').hidden = true;
+    showCap('Pyaar! Terbuka.');
+    $('paneG').style.display = 'none';
+    var R = rng(9), cols = 4, rows = 6, x0 = 30, y0 = 1772, w = 68, h = 106, pts = [], i, j;
+    for (j = 0; j <= rows; j++) {
+      pts[j] = [];
+      for (i = 0; i <= cols; i++) {
+        var jx = (i === 0 || i === cols) ? 0 : (R() - .5) * 9, jy = (j === 0 || j === rows) ? 0 : (R() - .5) * 9;
+        pts[j][i] = [x0 + w * i / cols + jx, y0 + h * j / rows + jy];
+      }
+    }
+    var sg = $('shards');
+    for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) {
+      var a = pts[j][i], b = pts[j][i + 1], c = pts[j + 1][i + 1], d = pts[j + 1][i];
+      [[a, b, c], [a, c, d]].forEach(function (tri) {
+        var poly = el('polygon', { class: 'shard', points: tri.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') }, sg);
+        var cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+        var dx = (cx - 64) * 1.7 + (R() - .5) * 20, dy = 70 + R() * 110, rot = (R() - .5) * 240;
+        if (reduce) { poly.style.opacity = 0; return; }
+        poly.animate([
+          { transform: 'translate(0px,0px) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + dx * .6 + 'px,' + (dy * .15 - 10) + 'px) rotate(' + rot * .5 + 'deg)', opacity: 1, offset: .3 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)', opacity: 0 }
+        ], { duration: 1000 + R() * 500, easing: 'ease-in', fill: 'forwards' });
+      });
+    }
+    var sr = stage.getBoundingClientRect(), db = $('door').getBoundingClientRect();
+    if (!reduce) sparks(db.left - sr.left + db.width / 2, db.top - sr.top + db.height / 2, 18, ['#fff', '#ffc2dc', '#a9ccff']);
+  }
 
-        function togglePause() {
-            isPaused = !isPaused;
-            document.getElementById('pauseBtn').innerText = isPaused ? '▶ Lanjut' : '⏸ Jeda';
-        }
+  function sparks(x, y, n, cols) {
+    if (reduce) return;
+    for (var k = 0; k < n; k++) {
+      var sp = document.createElement('span');
+      sp.className = 'spark';
+      sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.background = cols[k % cols.length];
+      stage.appendChild(sp);
+      var an = Math.PI * 2 * k / n, d = 30 + Math.random() * 40;
+      sp.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.cos(an) * d + 'px,' + Math.sin(an) * d + 'px) scale(.2)', opacity: 0 }], { duration: 550, easing: 'ease-out' }).finished.then((function (node) { return function () { node.remove(); }; })(sp));
+    }
+  }
 
-        /* 2. KLIK TROLI / TOMBOL -> PINDAH KE DIMENSI LAIN */
-        function toggleDimension() {
-            isAltDim = !isAltDim;
-            document.body.classList.toggle('alt-dimension', isAltDim);
-            document.querySelectorAll('.phrase-node').forEach(node => {
-                node.classList.toggle('dim-text', isAltDim);
-            });
-            document.getElementById('dimBadge').innerText = isAltDim
-                ? 'DIMENSI 2: NEON MIDNIGHT'
-                : 'DIMENSI 1: PASTEL JOURNEY';
-        }
+  /* ---------- Penutup: halaman scrapbook ---------- */
+  var DEF_CAPS = ['kita ketawa', 'random', 'jalan-jalan'];
+  var ROT = ['-3deg', '2.5deg', '-1.5deg'];
+  function buildBoard() {
+    var board = $('board');
+    for (var i = 0; i < 3; i++) {
+      var ph = PHOTOS[i], f = document.createElement('figure');
+      f.className = 'polaroid';
+      f.style.setProperty('--r', ROT[i]);
+      f.style.setProperty('--d', (.15 + i * .12).toFixed(2) + 's');
+      var box = document.createElement('div'); box.className = 'ph';
+      if (ph && ph.src) { var im = document.createElement('img'); im.src = ph.src; im.alt = ph.cap || ''; box.appendChild(im); }
+      else {
+        box.className = 'ph empty';
+        box.innerHTML = '<div class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C3 14 4 6 9 6 C11 6 12 8 12 8 C12 8 13 6 15 6 C20 6 21 14 12 21Z" fill="#ff9ec7"/></svg><span>foto kenangan</span></div>';
+      }
+      var cap = document.createElement('figcaption'); cap.textContent = (ph && ph.cap) || DEF_CAPS[i];
+      f.appendChild(box); f.appendChild(cap); board.appendChild(f);
+    }
+  }
+  buildBoard();
 
-        /* 3. TANTANGAN DI PINTU BESTIE SEBELUM NEXT */
-        const targetSeq = ['HAPPY', 'LEVEL', '20'];
-        let pickedSeq = [];
+  function showFinale() {
+    var f = $('finale');
+    f.hidden = false; f.classList.add('in'); f.scrollTop = 0;
+    if (!reduce) confetti();
+  }
+  $('again').addEventListener('click', function () { location.reload(); });
 
-        function pickStep(word, btn) {
-            if (pickedSeq.includes(word)) return;
-            pickedSeq.push(word);
-            btn.classList.add('picked');
+  function confetti() {
+    var cv = $('confetti'), cx = cv.getContext('2d');
+    cv.hidden = false;
+    var W = cv.width = stage.clientWidth, H = cv.height = stage.clientHeight;
+    var cols = ['#ff9ec7', '#ffc2dc', '#7fb0ff', '#a9ccff', '#ffffff'];
+    var ps = [], i;
+    for (i = 0; i < 120; i++) ps.push({ x: Math.random() * W, y: -Math.random() * H, w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, vy: 70 + Math.random() * 110, vx: -30 + Math.random() * 60, r: Math.random() * 6, vr: -4 + Math.random() * 8, c: cols[i % cols.length] });
+    var t0 = performance.now(), prev = t0;
+    (function tick(now) {
+      var dt = Math.min(.05, (now - prev) / 1000); prev = now;
+      cx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) {
+        p.y += p.vy * dt; p.x += p.vx * dt + Math.sin(p.r) * .6; p.r += p.vr * dt;
+        if (p.y > H + 10 && now - t0 < 6000) { p.y = -10; p.x = Math.random() * W; }
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      });
+      if (now - t0 < 9000) requestAnimationFrame(tick); else { cx.clearRect(0, 0, W, H); cv.hidden = true; }
+    })(t0);
+  }
+})();
+</script>
 
-            const fb = document.getElementById('challengeFeedback');
-            const expectedSoFar = targetSeq.slice(0, pickedSeq.length);
-            const isMatch = pickedSeq.every((v, idx) => v === expectedSoFar[idx]);
-
-            if (!isMatch) {
-                fb.innerText = 'Urutannya belum pas! Coba reset lalu pilih HAPPY → LEVEL → 20.';
-                return;
-            }
-
-            if (pickedSeq.length === targetSeq.length) {
-                fb.innerText = 'Kunci terbuka!';
-                document.getElementById('doorIcon').classList.add('unlocked');
-                document.getElementById('doorEmoji').innerText = '🚪🔓';
-                document.getElementById('doorStatus').innerText = 'TERBUKA';
-                document.getElementById('challengePanel').style.display = 'none';
-                document.getElementById('nextPanel').classList.add('show');
-                confetti({ particleCount: 90, spread: 75, origin: { y: 0.7 } });
-            } else {
-                fb.innerText = `Terpilih: ${pickedSeq.join(' → ')}`;
-            }
-        }
-
-        function resetChallenge() {
-            pickedSeq = [];
-            document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('picked'));
-            document.getElementById('challengeFeedback').innerText = '';
-        }
-
-        function replayAll() {
-            progress = 0;
-            updateTrolleyPos(0);
-            resetChallenge();
-            document.getElementById('doorIcon').classList.remove('unlocked');
-            document.getElementById('doorEmoji').innerText = '🚪🔒';
-            document.getElementById('doorStatus').innerText = 'TERKUNCI';
-            document.getElementById('challengePanel').style.display = 'block';
-            document.getElementById('nextPanel').classList.remove('show');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        /* 4. AUDIO */
-        function toggleSound() {
-            const btn = document.getElementById('soundBtn');
-            if (soundOn) {
-                audio.pause();
-                btn.innerText = '♪ Lagu';
-            } else {
-                audio.play().catch(() => {});
-                btn.innerText = '⏸ Lagu';
-            }
-            soundOn = !soundOn;
-        }
-    </script>
-</body>
-</html>
+</body></html>
